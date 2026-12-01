@@ -29,7 +29,7 @@
     --radius-xl: 32px;
     --radius-full: 9999px;
 
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: transform .3s cubic-bezier(0.4, 0, 0.2, 1), opacity .3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow .3s cubic-bezier(0.4, 0, 0.2, 1), background-color .3s cubic-bezier(0.4, 0, 0.2, 1), border-color .3s cubic-bezier(0.4, 0, 0.2, 1), color .3s cubic-bezier(0.4, 0, 0.2, 1);
     --font: var(--font-plus-jakarta, 'Plus Jakarta Sans', sans-serif);
     --navbar-h: 72px;
 }
@@ -103,7 +103,7 @@ button {
 }
 
 .section-sub.light {
-    color: rgba(255, 255, 255, .78);
+    color: rgba(255, 255, 255, .95);
 }
 
 .section-lead {
@@ -129,7 +129,7 @@ button {
 
 .section-tag.light {
     color: rgba(255, 255, 255, .95);
-    background: rgba(255, 255, 255, .15);
+    background: rgba(3, 74, 148, .35);
 }
 
 .section-title {
@@ -138,6 +138,7 @@ button {
     line-height: 1.3;
     color: var(--dark);
     letter-spacing: -.02em;
+    text-wrap: balance;
 }
 
 .section-title.light {
@@ -332,6 +333,7 @@ button {
     line-height: 1.05;
     color: var(--dark);
     letter-spacing: -.03em;
+    text-wrap: balance;
 }
 
 .title-accent {
@@ -593,6 +595,11 @@ button {
     box-shadow: var(--shadow-lg);
 }
 
+.btn-primary:active {
+    transform: scale(.97);
+    transition: transform 160ms cubic-bezier(0.23,1,0.32,1);
+}
+
 .btn-ghost {
     font-size: 15px;
     font-weight: 700;
@@ -604,6 +611,11 @@ button {
 .btn-ghost:hover {
     color: var(--cyan);
     transform: translateX(4px);
+}
+
+.btn-ghost:active {
+    transform: scale(.97);
+    transition: transform 160ms cubic-bezier(0.23,1,0.32,1);
 }
 
 .btn-large {
@@ -1932,7 +1944,7 @@ button {
 [data-aos] {
     opacity: 0;
     transform: translateY(28px);
-    transition: opacity .7s ease, transform .7s ease;
+    transition: opacity .7s cubic-bezier(0.23, 1, 0.32, 1), transform .7s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 [data-aos].aos-visible {
@@ -2658,27 +2670,30 @@ button {
     stroke-width: 2.5;
 }
 
-@media (max-width: 480px) {
-    .scroll-top {
-        right: 16px;
-        bottom: 16px;
+@media (max-width: 768px) {
+    .trust-chip {
+        min-height: 44px;
         width: 44px;
-        height: 44px;
+    }
+
+    .btn-primary,
+    .btn-ghost,
+    .nav-links a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
     }
 }
 
 /* ---- Aksesibilitas: reduce motion ---- */
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 
     [data-aos] {

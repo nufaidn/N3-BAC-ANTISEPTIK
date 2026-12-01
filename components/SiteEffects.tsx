@@ -69,26 +69,12 @@ export default function SiteEffects() {
     const onRippleClick = (e: MouseEvent) => addRipple(e.currentTarget as HTMLElement, e);
     rippleBtns.forEach((btn) => btn.addEventListener("click", onRippleClick));
 
-    /* ---- Page load fade-in ---- */
-    const fadeIn = () => {
-      document.body.style.opacity = "0";
-      requestAnimationFrame(() => {
-        document.body.style.transition = "opacity .5s ease";
-        document.body.style.opacity = "1";
-      });
-    };
-    if (document.readyState === "complete") {
-      fadeIn();
-    } else {
-      window.addEventListener("load", fadeIn);
-    }
 
     return () => {
       anchors.forEach((a) => a.removeEventListener("click", onAnchorClick));
       observer.disconnect();
       rippleBtns.forEach((btn) => btn.removeEventListener("click", onRippleClick));
       rippleStyle.remove();
-      window.removeEventListener("load", fadeIn);
     };
   }, []);
 
