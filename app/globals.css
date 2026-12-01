@@ -792,18 +792,45 @@ button {
 .generation {
     padding: 100px 0;
     background: var(--cyan-pale);
+    position: relative;
+    overflow: hidden;
+}
+
+.generation-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.generation-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .generation-inner {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 64px;
     align-items: center;
+    position: relative;
+    z-index: 2;
 }
 
 .generation-text .section-title {
     text-align: left;
     margin-bottom: 28px;
+}
+
+.generation-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 60px rgba(5, 99, 193, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    max-width: 480px;
 }
 
 .check-list {
@@ -2675,6 +2702,48 @@ button {
     width: 22px;
     height: 22px;
     stroke-width: 2.5;
+}
+
+/* ---- WhatsApp scroll button ---- */
+.scroll-wa {
+    position: fixed;
+    right: 24px;
+    bottom: 80px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #25D366;
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-glow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease,
+        box-shadow 0.3s ease;
+    z-index: 950;
+    touch-action: manipulation;
+    text-decoration: none;
+}
+
+.scroll-wa.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-wa:hover {
+    background: #128C7E;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.scroll-wa:active {
+    transform: scale(0.92);
 }
 
 @media (max-width: 768px) {

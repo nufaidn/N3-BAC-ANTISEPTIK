@@ -3,7 +3,7 @@ export default function Hero() {
     <section className="hero" id="home">
       <div className="hero-bg">
         <img
-          src="https://res.cloudinary.com/yy5fen2q/image/upload/v1790046926/BG-AntiSeptic_dwd1sn.png"
+          src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796111115/Gemini_Generated_Image_6xc4ys6xc4ys6xc4_xwpb0m.jpg"
           alt=""
           className="hero-bg-img"
           aria-hidden="true"

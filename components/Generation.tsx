@@ -10,30 +10,37 @@ const CHECKS = [
 export default function Generation() {
   return (
     <section className="generation" id="generasi-baru">
+      <div className="generation-bg">
+        <img
+          src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796110494/Gemini_Generated_Image_pboa5opboa5opboa_jvyhvp.jpg"
+          alt=""
+          className="generation-bg-img"
+          aria-hidden="true"
+        />
+      </div>
       <div className="container">
         <div className="generation-inner">
           <div className="generation-text" data-aos="fade-right">
-            <p className="section-tag">Solusi N3 BAC</p>
-            <h2 className="section-title">
-              Antiseptik<br />
-              <span className="text-cyan">Generasi Baru</span>
-            </h2>
-            <p className="section-lead">
-              Berbasis Polyhexanide (PHMB) 0,1% — antiseptik yang efektif,
-              steril, dan nyaman untuk perawatan luka modern.
-            </p>
-            <ul className="check-list">
-              {CHECKS.map((text) => (
-                <li key={text}>
-                  <span className="check">
-                    <Check />
-                  </span>{text}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="generation-visual" data-aos="fade-left">
-            <img src="/img/product1.png" alt="semua product" className="gen-product" />
+            <div className="generation-card">
+              <p className="section-tag">Solusi N3 BAC</p>
+              <h2 className="section-title">
+                Antiseptik<br />
+                <span className="text-cyan">Generasi Baru</span>
+              </h2>
+              <p className="section-lead">
+                Berbasis Polyhexanide (PHMB) 0,1% — antiseptik yang efektif,
+                steril, dan nyaman untuk perawatan luka modern.
+              </p>
+              <ul className="check-list">
+                {CHECKS.map((text) => (
+                  <li key={text}>
+                    <span className="check">
+                      <Check />
+                    </span>{text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
