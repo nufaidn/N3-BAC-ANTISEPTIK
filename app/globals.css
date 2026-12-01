@@ -104,6 +104,10 @@ button {
 
 .section-sub.light {
     color: rgba(255, 255, 255, .95);
+    background: rgba(3, 74, 148, .55);
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: inline-block;
 }
 
 .section-lead {
@@ -1301,9 +1305,12 @@ button {
 .contact-lead {
     font-size: 15px;
     line-height: 1.7;
-    color: rgba(255, 255, 255, .8);
+    color: rgba(255, 255, 255, .95);
     max-width: 480px;
     margin: 0 auto 28px;
+    background: rgba(3, 74, 148, .55);
+    padding: 12px 20px;
+    border-radius: 12px;
 }
 
 /* Size badges - decorative only */
