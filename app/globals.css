@@ -802,10 +802,19 @@ button {
     z-index: 0;
 }
 
+.generation-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,.15) 38%, rgba(255,255,255,0) 55%);
+    z-index: 1;
+}
+
 .generation-bg-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 70% center;
 }
 
 .generation-inner {
@@ -823,14 +832,14 @@ button {
 }
 
 .generation-card {
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     padding: 40px;
-    border-radius: var(--radius-xl);
+    border-radius: 20px;
     box-shadow: 0 20px 60px rgba(5, 99, 193, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.6);
-    max-width: 480px;
+    max-width: min(560px, 46%);
 }
 
 .check-list {
@@ -2141,6 +2150,11 @@ button {
 
     .generation-text .section-title {
         text-align: center;
+    }
+
+    .generation-card {
+        background: rgba(255, 255, 255, 0.88);
+        max-width: 100%;
     }
 
     .check-list {

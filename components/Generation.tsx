@@ -1,15 +1,14 @@
 import { Check } from "lucide-react";
 
 const CHECKS = [
-  "Efektif membunuh bakteri gram positif & negatif",
-  "Tidak menyebabkan iritasi atau rasa perih",
-  "Cocok untuk semua jenis luka: akut & kronis",
-  "Stabil dan aman digunakan jangka panjang",
+  "Antimikroba spektrum luas dengan aktivitas terhadap mikroorganisme tertentu, termasuk bakteri dan beberapa jenis jamur.",
+  "Mengandung surfaktan yang menghasilkan busa untuk membantu mengangkat kotoran dan mikroorganisme dari area luka, lalu dibilas.",
+  "Membantu menjaga kebersihan luka untuk mendukung proses pemulihan.",
 ];
 
 export default function Generation() {
   return (
-    <section className="generation" id="generasi-baru">
+    <section className="generation" id="mengenal-phmb">
       <div className="generation-bg">
         <img
           src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796110494/Gemini_Generated_Image_pboa5opboa5opboa_jvyhvp.jpg"
@@ -17,19 +16,18 @@ export default function Generation() {
           className="generation-bg-img"
           aria-hidden="true"
         />
+        {/* TODO: ganti dengan background image Mengenal PHMB 21:9 yang sudah di-outpaint */}
       </div>
       <div className="container">
         <div className="generation-inner">
           <div className="generation-text" data-aos="fade-right">
             <div className="generation-card">
-              <p className="section-tag">Solusi N3 BAC</p>
+              <p className="section-tag">SOLUSI N3 BAC</p>
               <h2 className="section-title">
-                Antiseptik<br />
-                <span className="text-cyan">Generasi Baru</span>
+                Mengenal PHMB
               </h2>
               <p className="section-lead">
-                Berbasis Polyhexanide (PHMB) 0,1% — antiseptik yang efektif,
-                steril, dan nyaman untuk perawatan luka modern.
+                N3 BAC berbasis PHMB (Polyhexamethylene Biguanide), antimikroba spektrum luas yang membantu membersihkan area luka dan menjaga kebersihannya selama proses pemulihan.
               </p>
               <ul className="check-list">
                 {CHECKS.map((text) => (
