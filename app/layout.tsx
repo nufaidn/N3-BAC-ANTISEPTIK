@@ -9,9 +9,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "N3 BAC — Antiseptik Pembersih Luka",
+  title: "N3 BAC - Antiseptik Pembersih Luka PHMB | Membantu membersihkan luka dan mendukung pemulihan",
   description:
-    "N3 BAC Antiseptik Spray — Solusi modern perawatan luka dengan PHMB 0,1%. Tersedia 60ml, 100ml, dan 300ml.",
+    "N3 BAC adalah antiseptik pembersih luka dengan kandungan PHMB yang membantu membersihkan area luka, mengurangi mikroorganisme, dan menjaga kebersihan luka untuk mendukung proses pemulihan.",
   icons: { icon: "/img/logo.png" },
 };
 

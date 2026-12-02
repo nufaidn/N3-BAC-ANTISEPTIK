@@ -1,15 +1,15 @@
 import { ChevronRight, Globe, Heart, Mail, Package, Phone, ShieldCheck, Sparkles } from "lucide-react";
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Halo! Saya ingin memesan N3 BAC Antiseptik 100 ml. Boleh dibantu info harga dan ketersediaan stoknya? Terima kasih."
+  "Halo, saya ingin memesan N3 BAC Antiseptik Pembersih Luka."
 );
 const WHATSAPP_URL = `https://wa.me/6282324764733?text=${WHATSAPP_MESSAGE}`;
 
 const FOOTER_NAV = [
   { href: "#tantangan", label: "Tantangan" },
   { href: "#keunggulan", label: "Keunggulan" },
+  { href: "#mengapa-phmb", label: "Mengapa PHMB" },
   { href: "#jenis-luka", label: "Jenis Luka" },
-  { href: "#perbandingan", label: "Perbandingan" },
   { href: "#kontak", label: "Kontak" },
 ];
 
@@ -55,12 +55,9 @@ export default function Footer() {
           <div className="footer-brand">
             <img src="/img/logo.png" alt="N3 ENTRI" className="footer-logo-img" />
             <p className="footer-desc">
-              N3 BAC — Antiseptik Pembersih Luka<br />Solusi Modern untuk Perawatan Luka
+              N3 BAC adalah antiseptik pembersih luka dengan kandungan PHMB yang membantu membersihkan area luka, mengurangi mikroorganisme, dan menjaga kebersihan luka untuk mendukung proses pemulihan.
             </p>
             <div className="footer-badges">
-              <span className="footer-badge">
-                <ShieldCheck /> Steril &amp; Aman
-              </span>
               <span className="footer-badge">
                 <Sparkles /> PHMB 0,1%
               </span>
@@ -109,6 +106,9 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
+          <p className="footer-disclaimer">
+            Hasil dapat bervariasi pada setiap orang. Untuk luka yang parah, dalam, atau tidak membaik, segera konsultasikan dengan tenaga kesehatan. Baca dan ikuti petunjuk penggunaan pada kemasan.
+          </p>
           <p className="footer-copyright">&copy; 2026 PT Entri Jaya Makmur. All rights reserved.</p>
           <p className="footer-tagline">
             <Heart /> Produk berkualitas, keluarga terlindungi.

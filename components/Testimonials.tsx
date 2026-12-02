@@ -6,7 +6,7 @@ import { Star } from "lucide-react";
 const TESTIMONIALS = [
   {
     quote:
-      'Luka pasca operasi caesar saya cepat sekali keringnya pakai N3 BAC ini. Paling suka karena sama sekali nggak perih pas disemprot.',
+      'Luka pasca operasi caesar saya terasa nyaman saat perawatannya pakai N3 BAC ini.',
     name: "Siti Rahmawati",
     role: "Ibu Rumah Tangga, Bandung",
     avatar: "S",
@@ -14,7 +14,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Pasien diabetes saya lukanya sulit sembuh sebelumnya. Semenjak perawatan lukanya pakai antiseptik ini, progresnya sangat luar biasa dan infeksi terkontrol baik.',
+      'Pasien diabetes saya lukanya sulit membaik sebelumnya. Semenjak perawatan lukanya pakai antiseptik ini, progresnya terlihat baik.',
     name: "Budi Santoso",
     role: "Perawat Luka Homecare, Jakarta",
     avatar: "B",
@@ -30,7 +30,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Suami saya punya luka dekubitus karena bed rest lama. N3 BAC ini benar-benar membantu menjaga kebersihan luka dan mencegah infeksi lebih parah. Dokternya pun merekomendasikan!',
+      'Suami saya punya luka dekubitus karena bed rest lama. N3 BAC ini membantu menjaga kebersihan luka. Dokternya pun merekomendasikan!',
     name: "Dewi Kusumawati",
     role: "Ibu Rumah Tangga, Yogyakarta",
     avatar: "D",
@@ -38,7 +38,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Sebagai tenaga medis, saya sangat terkesan dengan N3 BAC. Formula PHMB-nya aman bahkan untuk pasien dengan kulit sensitif. Tidak ada reaksi iritasi sama sekali dari seluruh pasien kami.',
+      'Sebagai tenaga medis, saya sangat terkesan dengan N3 BAC. Formula PHMB-nya nyaman digunakan untuk perawatan luka.',
     name: "dr. Rizal Fauzi",
     role: "Dokter Umum, Semarang",
     avatar: "R",
@@ -46,7 +46,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Saya punya riwayat kulit sensitif, pakai antiseptik biasa langsung perih dan merah. Pakai N3 BAC ini beda banget, adem, nggak ada rasa terbakar. Akhirnya nemu yang pas!',
+      'Saya punya riwayat kulit sensitif, pakai antiseptik biasa langsung terasa tidak nyaman. Pakai N3 BAC ini beda banget, adem. Akhirnya nemu yang pas!',
     name: "Nurul Hidayah",
     role: "Mahasiswi, Malang",
     avatar: "N",
@@ -54,7 +54,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Usaha konveksi saya sering ada kejadian luka kecil-kecil akibat mesin jahit. Sekarang selalu sedia N3 BAC di kotak P3K. Luka cepat kering dan tidak pernah infeksi lagi.',
+      'Usaha konveksi saya sering ada kejadian luka kecil-kecil akibat mesin jahit. Sekarang selalu sedia N3 BAC di kotak P3K. Luka terasa bersih dan nyaman saat dirawat.',
     name: "Hendra Wijaya",
     role: "Pengusaha Konveksi, Bandung",
     avatar: "H",

@@ -1,5 +1,5 @@
 const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Halo! Saya ingin memesan N3 BAC Antiseptik 100 ml. Boleh dibantu info harga dan ketersediaan stoknya? Terima kasih."
+  "Halo, saya ingin memesan N3 BAC Antiseptik Pembersih Luka."
 );
 const WHATSAPP_URL = `https://wa.me/6282324764733?text=${WHATSAPP_MESSAGE}`;
 const SHOPEE_URL =
@@ -34,11 +34,11 @@ export default function Contact() {
           <div className="contact-info">
             <p className="section-tag light">Order Sekarang</p>
             <h2>
-              Siap Luka Sembuh<br />Lebih Cepat?
+              Siap Memesan<br />N3 BAC?
             </h2>
             <p className="contact-lead">
-              Pesan N3 BAC sekarang dan lindungi keluarga Anda dari infeksi.
-              Konsultasi instan dengan tim kami.
+              Pesan N3 BAC sekarang untuk membantu membersihkan luka dan mendukung proses pemulihan.
+              Konsultasi dengan tim kami.
             </p>
             <div className="cta-buttons">
               <a
