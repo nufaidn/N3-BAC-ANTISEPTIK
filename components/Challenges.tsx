@@ -4,22 +4,22 @@ const CHALLENGES = [
   {
     icon: Skull,
     title: "Risiko Infeksi Luka Kronis Tinggi",
-    desc: "Luka yang tidak sembuh dalam waktu lama lebih mudah terinfeksi karena terbuka dan terpapar bakteri secara terus-menerus.",
+    desc: "Luka yang tidak membaik dalam waktu lama lebih mudah terinfeksi karena terbuka dan terpapar mikroorganisme secara terus-menerus.",
   },
   {
     icon: AlertTriangle,
-    title: "Banyak Antiseptik Bersifat Irritatif",
-    desc: "Beberapa antiseptik dapat menyebabkan iritasi pada jaringan sehat, memperlambat penyembuhan dan menimbulkan rasa tidak nyaman.",
+    title: "Beberapa Antiseptik Dapat Menimbulkan Ketidaknyamanan",
+    desc: "Beberapa antiseptik dapat menimbulkan ketidaknyamanan pada jaringan sehat dan memerlukan penggunaan yang hati-hati.",
   },
   {
     icon: Clock,
-    title: "Proses Penyembuhan Lambat",
-    desc: "Faktor seperti sirkulasi darah yang buruk, infeksi, atau penyakit penyerta (misalnya diabetes) bisa membuat luka sulit sembuh.",
+    title: "Proses Pemulihan Luka Memerlukan Waktu",
+    desc: "Faktor seperti sirkulasi darah, kondisi luka, atau penyakit penyerta (misalnya diabetes) bisa mempengaruhi proses pemulihan luka.",
   },
   {
     icon: Pill,
-    title: "Resistensi Mikroba",
-    desc: "Penggunaan antibiotik atau antiseptik yang tidak tepat dapat menyebabkan mikroba menjadi kebal, sehingga pengobatan menjadi kurang efektif.",
+    title: "Pemilihan Produk Perawatan Luka",
+    desc: "Memilih produk perawatan luka yang sesuai dengan kebutuhan dan kondisi luka penting untuk mendukung proses pemulihan yang optimal.",
   },
 ];
 
@@ -33,8 +33,7 @@ export default function Challenges() {
             Tantangan Dalam<br />Perawatan Luka
           </h2>
           <p className="section-sub">
-            Banyak antiseptik konvensional gagal menjaga kebersihan luka secara
-            optimal — berikut masalah yang paling sering dihadapi saat perawatan.
+            Perawatan luka yang tepat penting untuk menjaga kebersihan dan mendukung proses pemulihan — berikut hal yang perlu diperhatikan.
           </p>
         </div>
         <div className="challenges-grid">
