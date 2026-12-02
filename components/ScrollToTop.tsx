@@ -27,7 +27,7 @@ export default function ScrollToTop() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener"
-        className={visible ? "scroll-wa visible" : "scroll-wa"}
+        className="scroll-wa visible"
         aria-label="Chat WhatsApp"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
