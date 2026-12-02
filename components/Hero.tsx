@@ -22,7 +22,7 @@ export default function Hero() {
             </span>
           </div>
           <p className="hero-lead">
-            N3 BAC adalah antiseptik pembersih luka dengan kandungan <strong>PHMB (Polyhexamethylene Biguanide)</strong> yang membantu membersihkan area luka, mengurangi mikroorganisme, dan menjaga kebersihan luka untuk mendukung proses pemulihan.
+            N3 BAC adalah antiseptik pembersih luka dengan kandungan <strong>PHMB (Polyhexamethylene Biguanide)</strong> yang membantu mengurangi mikroorganisme dan menjaga kebersihan luka.
           </p>
           <div className="hero-actions">
             <a href="#kontak" className="btn-primary">
