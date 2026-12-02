@@ -2,21 +2,17 @@
 
 import { useEffect, useState } from "react";
 
-const WHATSAPP_URL = `https://wa.me/6282324764733?text=${encodeURIComponent(
-  "Halo! Saya ingin memesan N3 BAC Antiseptik 100 ml. Boleh dibantu info harga dan ketersediaan stoknya? Terima kasih."
-)}`;
-
 const NAV_LINKS = [
   { href: "#keunggulan", label: "Keunggulan" },
   { href: "#mengapa-phmb", label: "Mengapa PHMB" },
   { href: "#jenis-luka", label: "Indikasi" },
   { href: "#testimoni", label: "Testimoni" },
-  { href: "#kontak", label: "Pesan Sekarang", cta: true },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -42,11 +38,21 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const close = () => setOpen(false);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") close();
+  };
 
   return (
     <>
-      <header className="navbar" id="navbar">
+      <header className={`navbar ${scrolled ? "scrolled" : ""}`} id="navbar">
         <div className="navbar-inner">
           <a href="#home" className="logo">
             <img src="/img/logo.png" alt="N3 ENTRI" className="logo-img" />
@@ -56,27 +62,21 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className={
-                  link.cta
-                    ? "nav-cta"
-                    : active === link.href
-                      ? "active"
-                      : undefined
-                }
+                className={active === link.href ? "active" : undefined}
                 onClick={close}
               >
                 {link.label}
               </a>
             ))}
-          </nav>
-          <div className="navbar-actions">
-            <a href="#kontak" className="nav-cta navbar-cta" onClick={close}>
+            <a href="#kontak" className="nav-cta" onClick={close}>
               Pesan Sekarang
             </a>
+          </nav>
+          <div className="navbar-actions">
             <button
               className={open ? "hamburger open" : "hamburger"}
               id="hamburger"
-              aria-label="Menu"
+              aria-label={open ? "Tutup menu" : "Buka menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
