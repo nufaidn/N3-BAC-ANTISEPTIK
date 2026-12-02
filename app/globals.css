@@ -248,6 +248,15 @@ button {
 .navbar-actions {
     display: flex;
     align-items: center;
+    gap: 12px;
+}
+
+.navbar-actions .nav-cta {
+    display: inline-flex;
+}
+
+.nav-links .nav-cta {
+    display: none;
 }
 
 .hamburger {
@@ -2339,7 +2348,12 @@ button {
         border-bottom: none;
     }
 
-    .nav-cta {
+    .navbar-actions .nav-cta {
+        display: none;
+    }
+
+    .nav-links .nav-cta {
+        display: inline-flex;
         width: 100%;
         margin-top: 16px;
         text-align: center;

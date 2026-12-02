@@ -68,11 +68,11 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+          </nav>
+          <div className="navbar-actions">
             <a href="#kontak" className="nav-cta" onClick={close}>
               Pesan Sekarang
             </a>
-          </nav>
-          <div className="navbar-actions">
             <button
               className={open ? "hamburger open" : "hamburger"}
               id="hamburger"
