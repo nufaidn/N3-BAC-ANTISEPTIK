@@ -8,6 +8,7 @@ const WHATSAPP_URL = `https://wa.me/6282324764733?text=${encodeURIComponent(
 
 const NAV_LINKS = [
   { href: "#keunggulan", label: "Keunggulan" },
+  { href: "#mengapa-phmb", label: "Mengapa PHMB" },
   { href: "#jenis-luka", label: "Indikasi" },
   { href: "#testimoni", label: "Testimoni" },
   { href: "#kontak", label: "Pesan Sekarang", cta: true },
