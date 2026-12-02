@@ -3,7 +3,7 @@ const WOUND_TYPES = [
   { img: "/img/jenisluka/image10.png", alt: "Luka Dekubitus", title: "Luka Dekubitus" },
   { img: "/img/jenisluka/image11.jpeg", alt: "Pasca Operasi", title: "Pasca Operasi" },
   { img: "/img/jenisluka/image12.png", alt: "Luka bakar", title: "Luka Bakar" },
-  { img: "/img/jenisluka/image13.jpeg", alt: "Infeksi Ringan", title: "Infeksi Ringan" },
+  { img: "/img/jenisluka/image13.jpeg", alt: "Luka Ringan", title: "Luka Ringan" },
 ];
 
 export default function WoundTypes() {
@@ -13,11 +13,10 @@ export default function WoundTypes() {
         <div className="section-header" data-aos="fade-up">
           <p className="section-tag light">Indikasi</p>
           <h2 className="section-title light">
-            Cocok Untuk Segala<br />Jenis Luka
+            Membantu Membersihkan<br />Berbagai Jenis Luka
           </h2>
           <p className="section-sub light">
-            PHMB 0,1% aman digunakan pada luka akut maupun kronis — dari goresan
-            kecil hingga luka pasca operasi.
+            N3 BAC dapat digunakan untuk membantu membersihkan luka pada berbagai kondisi — dari luka ringan hingga pasca operasi.
           </p>
         </div>
         <div className="wound-grid">
