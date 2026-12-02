@@ -75,7 +75,7 @@ export default function Contact() {
             </div>
           </div>
           <div className="contact-cta">
-            <img src="/img/product-100ml.png" alt="N3 BAC 100ml" className="contact-product" />
+            <img src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796176605/Gemini_Generated_Image_740oad740oad740o_n1af2q.jpg" alt="N3 BAC 100ml" className="contact-product" />
             <p className="contact-note">Varian 100 ml</p>
           </div>
         </div>
