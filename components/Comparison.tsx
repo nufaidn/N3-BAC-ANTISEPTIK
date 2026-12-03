@@ -25,12 +25,12 @@ const CARDS = [
 
 export default function Comparison() {
   return (
-    <section className="comparison" id="mengapa-phmb">
+    <section className="comparison" id="perbandingan">
       <div className="container">
         <div className="section-header" data-aos="fade-up">
-          <p className="section-tag">Keunggulan</p>
+          <p className="section-tag">Perbandingan</p>
           <h2 className="section-title">
-            Mengapa PHMB?
+            Keunggulan PHMB
           </h2>
           <p className="section-sub">
             PHMB adalah antimikroba yang membantu membersihkan area luka dan menjaga kebersihannya selama proses pemulihan.

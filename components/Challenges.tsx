@@ -38,7 +38,7 @@ export default function Challenges() {
         </div>
         <div className="challenges-grid">
           {CHALLENGES.map((item, i) => (
-            <article className="challenge-card" data-aos="fade-up" data-delay={String(i * 100)} key={item.title}>
+            <article className="challenge-card" data-aos="fade-up" data-aos-delay={String(i * 150)} data-aos-duration="800" key={item.title}>
               <div className="challenge-icon">
                 <item.icon />
               </div>

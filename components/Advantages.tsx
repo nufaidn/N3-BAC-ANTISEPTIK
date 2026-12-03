@@ -1,54 +1,40 @@
-import { Activity, Droplets, ShieldCheck, Sparkles, Target, Zap } from "lucide-react";
+import { Droplets, HeartPulse, ShieldCheck, Sparkles } from "lucide-react";
 
 const CARDS = [
   {
-    icon: Zap,
-    title: "Antibakteri",
-    desc: "Membantu mengurangi bakteri pada area luka.",
-  },
-  {
-    icon: Activity,
-    title: "Mendukung Regenerasi Kulit",
-    desc: "Membantu menjaga kondisi area luka untuk mendukung pembentukan sel kulit baru.",
-  },
-  {
     icon: ShieldCheck,
-    title: "Mendukung Pemulihan Luka",
-    desc: "Membantu menjaga kebersihan luka selama proses pemulihan.",
-  },
-  {
-    icon: Sparkles,
-    title: "Lembut pada Jaringan",
-    desc: "Dirancang untuk membersihkan luka tanpa mengganggu jaringan kulit secara berlebihan.",
-  },
-  {
-    icon: Target,
     title: "Antimikroba Spektrum Luas",
-    desc: "PHMB memiliki aktivitas terhadap berbagai mikroorganisme tertentu, termasuk bakteri dan beberapa jenis jamur.",
+    desc: "Membantu mengurangi bakteri dan beberapa jenis jamur pada area luka.",
   },
   {
     icon: Droplets,
     title: "Mengangkat Kotoran",
-    desc: "Mengandung surfaktan yang menghasilkan busa untuk membantu mengangkat kotoran dan mikroorganisme dari area luka, kemudian dibilas.",
+    desc: "Surfaktan menghasilkan busa yang membantu mengangkat kotoran dari area luka.",
+  },
+  {
+    icon: Sparkles,
+    title: "Lembut pada Jaringan",
+    desc: "Membersihkan luka tanpa mengganggu jaringan kulit secara berlebihan.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Mendukung Pemulihan",
+    desc: "Menjaga kebersihan luka dan kondisi area luka selama proses penyembuhan.",
   },
 ];
 
 const SPECS = [
   {
-    number: "0,1%",
-    icon: null,
-    title: "Kandungan PHMB",
-    desc: "// TODO: verifikasi dengan label",
+    label: "Kandungan PHMB",
+    value: "0,1%",
   },
   {
-    icon: null,
-    title: "Varian",
-    desc: "60 ml, 100 ml, 300 ml",
+    label: "Varian",
+    value: "100 ml",
   },
   {
-    icon: null,
-    title: "Produsen",
-    desc: "PT Entri Jaya Makmur",
+    label: "Produsen",
+    value: "PT Entri Jaya Makmur",
   },
 ];
 
@@ -63,41 +49,34 @@ export default function Advantages() {
             Dirancang untuk membantu membersihkan luka dan mendukung proses pemulihan.
           </p>
         </div>
-        <div className="advantages-grid">
+
+        <div className="advantages-cards-grid" data-aos="fade-up">
           {CARDS.map((card, i) => (
             <div
-              className="spec-card"
+              className="advantage-card"
               key={card.title}
               data-aos="fade-up"
-              data-delay={String(i * 100)}
+              data-aos-delay={String(i * 100)}
             >
-              <span className="spec-icon">
+              <span className="advantage-icon">
                 <card.icon />
               </span>
-              <h3>{card.title}</h3>
-              <p>{card.desc}</p>
+              <h3 className="advantage-title">{card.title}</h3>
+              <p className="advantage-desc">{card.desc}</p>
             </div>
           ))}
         </div>
-        <div className="spec-cards" data-aos="fade-up" style={{ marginTop: 48 }}>
+
+        <div className="advantages-spec-strip" data-aos="fade-up" data-aos-delay="400">
           {SPECS.map((spec, i) => (
-            <div
-              className={spec.number != null ? "spec-card spec-card--highlight" : "spec-card"}
-              key={spec.title}
-              data-aos="fade-up"
-              data-delay={String((i + 6) * 100)}
-            >
-              {spec.number != null && (
-                <span className="spec-number">{spec.number}</span>
-              )}
-              <h3>{spec.title}</h3>
-              <p>{spec.desc}</p>
+            <div className="spec-item" key={spec.label}>
+              <span className="spec-label">{spec.label}</span>
+              <span className={`spec-value ${spec.label === "Kandungan PHMB" ? "spec-value--highlight" : ""}`}>
+                {spec.value}
+              </span>
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 24, textAlign: "center" }}>
-          * Shelf life: 2 tahun {/* TODO: verifikasi */}
-        </p>
       </div>
     </section>
   );

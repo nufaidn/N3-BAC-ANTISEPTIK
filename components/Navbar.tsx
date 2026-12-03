@@ -1,18 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronRight, X, MessageCircle } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#keunggulan", label: "Keunggulan" },
+  { href: "#tantangan", label: "Tantangan" },
+  { href: "#mengenal-phmb", label: "Mengenal PHMB" },
   { href: "#mengapa-phmb", label: "Mengapa PHMB" },
   { href: "#jenis-luka", label: "Indikasi" },
   { href: "#testimoni", label: "Testimoni" },
 ];
 
+const WHATSAPP_MESSAGE = encodeURIComponent(
+  "Halo, saya ingin memesan N3 BAC Antiseptik Pembersih Luka."
+);
+const WHATSAPP_URL = `https://wa.me/6282324764733?text=${WHATSAPP_MESSAGE}`;
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -44,10 +56,69 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const close = () => setOpen(false);
+  // Focus trap
+  useEffect(() => {
+    if (!open || closing) return;
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") close();
+    const panel = panelRef.current;
+    const hamburger = hamburgerRef.current;
+    if (!panel || !hamburger) return;
+
+    const focusableElements = panel.querySelectorAll(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    const firstElement = focusableElements[0] as HTMLElement;
+    const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
+      }
+      if (e.key === "Escape") {
+        close();
+      }
+    };
+
+    panel.addEventListener("keydown", handleKeyDown);
+    firstElement?.focus();
+
+    return () => {
+      panel.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, closing]);
+
+  const close = () => {
+    setClosing(true);
+    setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+      hamburgerRef.current?.focus();
+    }, 150);
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.slice(1);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      const navbarHeight = 72;
+      const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+      window.scrollTo({
+        top: targetPosition,
+        behavior: "smooth",
+      });
+      close();
+    }
   };
 
   return (
@@ -57,28 +128,29 @@ export default function Navbar() {
           <a href="#home" className="logo">
             <img src="/img/logo.png" alt="N3 ENTRI" className="logo-img" />
           </a>
-          <nav className={open ? "nav-links open" : "nav-links"} id="navLinks">
+          <nav className="nav-links" id="navLinks">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 className={active === link.href ? "active" : undefined}
-                onClick={close}
               >
                 {link.label}
               </a>
             ))}
           </nav>
           <div className="navbar-actions">
-            <a href="#kontak" className="nav-cta" onClick={close}>
+            <a href="#kontak" className="nav-cta">
               Pesan Sekarang
             </a>
             <button
-              className={open ? "hamburger open" : "hamburger"}
+              className="hamburger"
               id="hamburger"
-              aria-label={open ? "Tutup menu" : "Buka menu"}
+              ref={hamburgerRef}
+              aria-label="Buka menu"
               aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
+              aria-controls="mobilePanel"
+              onClick={() => setOpen(true)}
             >
               <span />
               <span />
@@ -87,6 +159,77 @@ export default function Navbar() {
           </div>
         </div>
       </header>
+
+      {/* Mobile Panel */}
+      <div
+        className={`mobile-panel ${open ? "open" : ""} ${closing ? "closing" : ""}`}
+        id="mobilePanel"
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu navigasi"
+      >
+        {/* Panel Header */}
+        <div className="mobile-panel-header">
+          <a href="#home" className="logo" onClick={close}>
+            <img src="/img/logo.png" alt="N3 ENTRI" className="logo-img" />
+          </a>
+          <button
+            className="mobile-panel-close"
+            ref={closeBtnRef}
+            aria-label="Tutup menu"
+            onClick={close}
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        {/* Link List */}
+        <div className="mobile-panel-content">
+          {NAV_LINKS.map((link, index) => (
+            <a
+              key={link.href}
+              href={link.href}
+              ref={index === 0 ? firstLinkRef : undefined}
+              className={`mobile-panel-link ${
+                active === link.href ? "active" : ""
+              }`}
+              aria-current={active === link.href ? "true" : undefined}
+              onClick={(e) => handleLinkClick(e, link.href)}
+              style={{
+                animationDelay: `${index * 40}ms`,
+              }}
+            >
+              <span>{link.label}</span>
+              <ChevronRight size={18} />
+            </a>
+          ))}
+        </div>
+
+        {/* CTA Section */}
+        <div className="mobile-panel-footer">
+          <a
+            href={WHATSAPP_URL}
+            className="mobile-panel-cta"
+            target="_blank"
+            rel="noopener"
+            onClick={close}
+          >
+            <MessageCircle size={20} />
+            <span>Pesan via WhatsApp</span>
+          </a>
+          <p className="mobile-panel-info">PHMB 0,1% · Netto 100 ml</p>
+        </div>
+
+        {/* Decorative Circles */}
+        <div className="mobile-panel-decoration" aria-hidden="true">
+          <div className="deco-circle deco-circle-1" />
+          <div className="deco-circle deco-circle-2" />
+          <div className="deco-circle deco-circle-3" />
+        </div>
+      </div>
+
+      {/* Backdrop */}
       <div
         className={open ? "nav-backdrop open" : "nav-backdrop"}
         id="navBackdrop"

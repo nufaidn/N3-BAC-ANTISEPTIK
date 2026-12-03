@@ -21,7 +21,7 @@ export default function WoundTypes() {
         </div>
         <div className="wound-grid">
           {WOUND_TYPES.map((item, i) => (
-            <div className="wound-card" data-aos="fade-up" data-delay={String(i * 80)} key={item.title}>
+            <div className="wound-card" data-aos="zoom-in" data-aos-delay={String(i * 100)} data-aos-duration="700" key={item.title}>
               <img src={item.img} alt={item.alt} />
               <div className="wound-card-body">
                 <h3>{item.title}</h3>

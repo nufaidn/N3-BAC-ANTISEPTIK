@@ -37,8 +37,7 @@ export default function Contact() {
               Siap Memesan<br />N3 BAC?
             </h2>
             <p className="contact-lead">
-              Pesan N3 BAC sekarang untuk membantu membersihkan luka dan mendukung proses pemulihan.
-              Konsultasi dengan tim kami.
+              Pesan N3 BAC untuk membantu membersihkan luka. Konsultasikan kebutuhan Anda dengan tim kami.
             </p>
             <div className="cta-buttons">
               <a

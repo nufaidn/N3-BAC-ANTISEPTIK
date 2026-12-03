@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 
 const TESTIMONIALS = [
@@ -64,6 +64,8 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const [activeDot, setActiveDot] = useState(0);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -117,6 +119,40 @@ export default function Testimonials() {
     };
   }, []);
 
+  // Use scroll event for mobile to detect active card
+  useEffect(() => {
+    const wrapper = document.getElementById("testiCarouselWrapper");
+    if (!wrapper) return;
+
+    const handleScrollEvent = () => {
+      const card = wrapper.querySelector('.testi-card') as HTMLElement;
+      const cardWidth = card?.getBoundingClientRect().width || 280;
+      const gap = 16;
+      const scrollPos = wrapper.scrollLeft;
+      const activeIndex = Math.round(scrollPos / (cardWidth + gap));
+      setActiveDot(Math.min(Math.max(activeIndex, 0), TESTIMONIALS.length - 1));
+    };
+
+    wrapper.addEventListener("scroll", handleScrollEvent, { passive: true });
+
+    return () => {
+      wrapper.removeEventListener("scroll", handleScrollEvent);
+    };
+  }, []);
+
+  const scrollToDot = (index: number) => {
+    const wrapper = document.getElementById("testiCarouselWrapper");
+    if (!wrapper) return;
+
+    const card = wrapper.querySelector('.testi-card') as HTMLElement;
+    const cardWidth = card?.getBoundingClientRect().width || 280;
+    const gap = 16;
+    wrapper.scrollTo({
+      left: index * (cardWidth + gap),
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section className="testimonials" id="testimoni">
       <div className="testi-section-header" data-aos="fade-up">
@@ -128,9 +164,19 @@ export default function Testimonials() {
         </p>
       </div>
       <div className="testi-carousel-wrapper" id="testiCarouselWrapper">
-        <div className="testi-track" id="testiTrack" ref={trackRef}>
-          {TESTIMONIALS.map((t) => (
-            <article className="testi-card" key={t.name}>
+        <div
+          className="testi-track"
+          id="testiTrack"
+          ref={trackRef}
+        >
+          {TESTIMONIALS.map((t, i) => (
+            <article
+              className="testi-card"
+              data-aos="fade-left"
+              data-aos-delay={String(i * 100)}
+              data-aos-duration="600"
+              key={t.name}
+            >
               <div className="testi-stars">
                 <Star />
                 <Star />
@@ -154,6 +200,16 @@ export default function Testimonials() {
             </article>
           ))}
         </div>
+      </div>
+      <div className="testi-dots">
+        {TESTIMONIALS.map((_, i) => (
+          <button
+            key={i}
+            className={`testi-dot ${activeDot === i ? "active" : ""}`}
+            onClick={() => scrollToDot(i)}
+            aria-label={`Testimoni ${i + 1}`}
+          />
+        ))}
       </div>
     </section>
   );
