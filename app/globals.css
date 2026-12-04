@@ -912,33 +912,48 @@ button {
     }
 }
 
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 .hero-eyebrow,
 .hero-title,
 .hero-lead,
 .hero-actions,
-.hero-info {
+.hero-info,
+.hero-badge-pill,
+.hero-facts {
     opacity: 0;
-    animation: heroFadeInUp 450ms cubic-bezier(0.23,1,0.32,1) forwards;
+    animation: heroFadeInUp 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.hero-eyebrow {
+.hero-animate-0 {
     animation-delay: 0ms;
 }
 
-.hero-title {
-    animation-delay: 70ms;
+.hero-animate-1 {
+    animation-delay: 80ms;
 }
 
-.hero-lead {
-    animation-delay: 140ms;
+.hero-animate-2 {
+    animation-delay: 160ms;
 }
 
-.hero-actions {
-    animation-delay: 210ms;
+.hero-animate-3 {
+    animation-delay: 240ms;
 }
 
-.hero-info {
-    animation-delay: 280ms;
+.hero-animate-4 {
+    animation-delay: 320ms;
+}
+
+.hero-bg-img {
+    animation: heroFadeIn 800ms ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -946,7 +961,10 @@ button {
     .hero-title,
     .hero-lead,
     .hero-actions,
-    .hero-info {
+    .hero-info,
+    .hero-badge-pill,
+    .hero-facts,
+    .hero-bg-img {
         opacity: 1;
         animation: none;
     }
@@ -2579,8 +2597,91 @@ button {
     border-radius: var(--radius-lg);
 }
 
-.contact-product:hover {
-    transform: scale(1.02);
+.contact-product-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+}
+
+.contact-product-btn:hover .contact-product {
+    transform: scale(1.05);
+}
+
+.image-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+.image-modal-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    animation: modalScaleIn 0.2s ease-out;
+}
+
+.image-modal-img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+}
+
+.image-modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.image-modal-close:hover {
+    background: #fff;
+}
+
+@media (max-width: 768px) {
+    .image-modal-close {
+        top: -45px;
+        right: -10px;
+    }
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalScaleIn {
+    from {
+        transform: scale(0.95);
+    }
+    to {
+        transform: scale(1);
+    }
 }
 
 .contact-note {

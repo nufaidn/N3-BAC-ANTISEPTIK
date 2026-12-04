@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
+import Reveal from "./Reveal";
 
 const TESTIMONIALS = [
   {
@@ -66,6 +67,16 @@ export default function Testimonials() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const [activeDot, setActiveDot] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -155,14 +166,14 @@ export default function Testimonials() {
 
   return (
     <section className="testimonials" id="testimoni">
-      <div className="testi-section-header" data-aos="fade-up">
+      <Reveal as="div" className="testi-section-header">
         <p className="section-tag">Testimoni</p>
         <h2 className="section-title">Apa Kata Konsumen Kami?</h2>
         <p className="section-sub">
           Kisah nyata dari keluarga, tenaga medis, dan homecare tentang
           pengalaman mereka menggunakan N3 BAC.
         </p>
-      </div>
+      </Reveal>
       <div className="testi-carousel-wrapper" id="testiCarouselWrapper">
         <div
           className="testi-track"
@@ -170,34 +181,61 @@ export default function Testimonials() {
           ref={trackRef}
         >
           {TESTIMONIALS.map((t, i) => (
-            <article
-              className="testi-card"
-              data-aos="fade-left"
-              data-aos-delay={String(i * 100)}
-              data-aos-duration="600"
-              key={t.name}
-            >
-              <div className="testi-stars">
-                <Star />
-                <Star />
-                <Star />
-                <Star />
-                <Star />
-              </div>
-              <p className="testi-quote">{t.quote}</p>
-              <div className="testi-author">
-                <div
-                  className="testi-avatar"
-                  style={{ background: t.gradient }}
-                >
-                  {t.avatar}
+            isMobile ? (
+              <Reveal
+                as="article"
+                className="testi-card"
+                delay={i * 80}
+                key={t.name}
+              >
+                <div className="testi-stars">
+                  <Star />
+                  <Star />
+                  <Star />
+                  <Star />
+                  <Star />
                 </div>
-                <div>
-                  <h4>{t.name}</h4>
-                  <span>{t.role}</span>
+                <p className="testi-quote">{t.quote}</p>
+                <div className="testi-author">
+                  <div
+                    className="testi-avatar"
+                    style={{ background: t.gradient }}
+                  >
+                    {t.avatar}
+                  </div>
+                  <div>
+                    <h4>{t.name}</h4>
+                    <span>{t.role}</span>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </Reveal>
+            ) : (
+              <article
+                className="testi-card"
+                key={t.name}
+              >
+                <div className="testi-stars">
+                  <Star />
+                  <Star />
+                  <Star />
+                  <Star />
+                  <Star />
+                </div>
+                <p className="testi-quote">{t.quote}</p>
+                <div className="testi-author">
+                  <div
+                    className="testi-avatar"
+                    style={{ background: t.gradient }}
+                  >
+                    {t.avatar}
+                  </div>
+                  <div>
+                    <h4>{t.name}</h4>
+                    <span>{t.role}</span>
+                  </div>
+                </div>
+              </article>
+            )
           ))}
         </div>
       </div>

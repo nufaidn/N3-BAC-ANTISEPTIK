@@ -1,3 +1,9 @@
+"use client";
+
+import { useState } from "react";
+import { X } from "lucide-react";
+import Reveal from "./Reveal";
+
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Halo, saya ingin memesan N3 BAC Antiseptik Pembersih Luka."
 );
@@ -26,11 +32,18 @@ const MARKETPLACES = [
   },
 ];
 
+const PRODUCT_IMAGE = "https://res.cloudinary.com/yy5fen2q/image/upload/v1796176605/Gemini_Generated_Image_740oad740oad740o_n1af2q.jpg";
+
 export default function Contact() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
   return (
     <section className="contact" id="kontak">
       <div className="container">
-        <div className="contact-inner" data-aos="fade-up">
+        <Reveal as="div" className="contact-inner">
           <div className="contact-info">
             <p className="section-tag light">Order Sekarang</p>
             <h2>
@@ -74,11 +87,36 @@ export default function Contact() {
             </div>
           </div>
           <div className="contact-cta">
-            <img src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796176605/Gemini_Generated_Image_740oad740oad740o_n1af2q.jpg" alt="N3 BAC 100ml" className="contact-product" />
+            <button
+              onClick={openModal}
+              className="contact-product-btn"
+              aria-label="Perbesar gambar produk"
+            >
+              <img src={PRODUCT_IMAGE} alt="N3 BAC 100ml" className="contact-product" />
+            </button>
             <p className="contact-note">Varian 100 ml</p>
           </div>
-        </div>
+        </Reveal>
       </div>
+
+      {isModalOpen && (
+        <div className="image-modal-overlay" onClick={closeModal}>
+          <div className="image-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="image-modal-close"
+              onClick={closeModal}
+              aria-label="Tutup"
+            >
+              <X />
+            </button>
+            <img
+              src={PRODUCT_IMAGE}
+              alt="N3 BAC 100ml"
+              className="image-modal-img"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

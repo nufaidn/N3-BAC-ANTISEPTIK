@@ -1,4 +1,5 @@
 import { ChevronRight, Globe, Heart, Mail, Package, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import Reveal from "./Reveal";
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Halo, saya ingin memesan N3 BAC Antiseptik Pembersih Luka."
@@ -51,7 +52,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-content">
+        <Reveal as="div" className="footer-content" y={16}>
           <div className="footer-brand">
             <img src="/img/logo.png" alt="N3 ENTRI" className="footer-logo-img" />
             <p className="footer-desc">
@@ -103,7 +104,7 @@ export default function Footer() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="footer-bottom">
           <p className="footer-disclaimer">

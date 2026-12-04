@@ -1,4 +1,5 @@
 import { Droplets, ShieldCheck, Sparkles, Target } from "lucide-react";
+import Reveal from "./Reveal";
 
 const CARDS = [
   {
@@ -31,26 +32,32 @@ const CARDS = [
   },
 ];
 
+const DELAY_MAP: Record<string, number> = {
+  A: 0,
+  B: 80,
+  C: 160,
+  D: 240,
+};
+
 export default function Generation() {
   return (
     <section className="phmb-section" id="mengapa-phmb">
       <div className="container">
-        <div className="phmb-header" data-aos="fade-up">
+        <Reveal as="div" className="phmb-header">
           <p className="phmb-badge">KEUNGGULAN</p>
           <h2 className="phmb-title">Mengapa PHMB?</h2>
           <p className="phmb-subtitle">
             PHMB (Polyhexamethylene Biguanide) adalah antimikroba spektrum luas yang membantu membersihkan area luka dan menjaga kebersihannya selama proses pemulihan.
           </p>
-        </div>
+        </Reveal>
 
         <div className="phmb-grid">
           {CARDS.map((card) => (
-            <div
+            <Reveal
+              as="div"
               key={card.id}
               className={`phmb-card phmb-card--${card.variant}`}
-              data-aos="fade-up"
-              data-aos-delay={card.id === "A" ? "0" : card.id === "B" ? "150" : card.id === "C" ? "300" : "450"}
-              data-aos-duration="900"
+              delay={DELAY_MAP[card.id]}
             >
               {card.variant === "primary" && (
                 <>
@@ -101,7 +108,7 @@ export default function Generation() {
                 <h3 className="phmb-card-title">{card.title}</h3>
                 <p className="phmb-card-desc">{card.desc}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

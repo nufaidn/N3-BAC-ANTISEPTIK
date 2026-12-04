@@ -1,4 +1,5 @@
 ﻿import { Activity, Droplets, ShieldCheck, Sparkles, Target } from "lucide-react";
+import Reveal from "./Reveal";
 
 const CARDS = [
   {
@@ -27,7 +28,7 @@ export default function Comparison() {
   return (
     <section className="comparison" id="perbandingan">
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
+        <Reveal as="div" className="section-header">
           <p className="section-tag">Perbandingan</p>
           <h2 className="section-title">
             Keunggulan PHMB
@@ -35,26 +36,21 @@ export default function Comparison() {
           <p className="section-sub">
             PHMB adalah antimikroba yang membantu membersihkan area luka dan menjaga kebersihannya selama proses pemulihan.
           </p>
-        </div>
-        <div className="spec-cards" data-aos="fade-up" style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: 32,
-          width: "100%",
-        }}>
+        </Reveal>
+        <div className="spec-cards">
           {CARDS.map((card, i) => (
-            <div
+            <Reveal
+              as="div"
               className="spec-card"
               key={card.title}
-              data-aos="fade-up"
-              data-delay={String(i * 100)}
+              delay={i * 80}
             >
               <span className="spec-icon">
                 <card.icon />
               </span>
               <h3>{card.title}</h3>
               <p>{card.desc}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

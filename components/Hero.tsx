@@ -18,26 +18,24 @@ export default function Hero() {
           alt=""
           className="hero-bg-img"
           aria-hidden="true"
-          data-aos="fade-in"
-          data-aos-duration="1200"
         />
         <div className="hero-overlay" aria-hidden="true" />
       </div>
       <div className="hero-inner">
         <div className="hero-text">
-          <div className="mobile-only hero-badge-pill" data-aos="fade-down" data-aos-delay="100">
+          <div className="mobile-only hero-badge-pill hero-animate-0">
             <span className="badge-dot"></span>
             N3 BAC · ANTISEPTIK PEMBERSIH LUKA
           </div>
-          <p className="hero-eyebrow desktop-only" data-aos="fade-down" data-aos-delay="100">N3 BAC · ANTISEPTIK PEMBERSIH LUKA</p>
-          <h1 className="hero-title" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
+          <p className="hero-eyebrow desktop-only hero-animate-0">N3 BAC · ANTISEPTIK PEMBERSIH LUKA</p>
+          <h1 className="hero-title hero-animate-1">
             <span className="mobile-only">Membantu<br />Membersihkan <span className="title-accent">Luka</span></span>
             <span className="desktop-only">Membantu Membersihkan <span className="title-accent">Luka</span></span>
           </h1>
-          <p className="hero-lead" data-aos="fade-up" data-aos-delay="300">
+          <p className="hero-lead hero-animate-2">
             Antiseptik berbasis PHMB yang membantu mengurangi bakteri dan mendukung proses pemulihan.
           </p>
-          <div className="hero-actions" data-aos="fade-up" data-aos-delay="400">
+          <div className="hero-actions hero-animate-3">
             <a
               ref={btnRef}
               href={WHATSAPP_URL}
@@ -54,7 +52,7 @@ export default function Hero() {
               Pelajari Lebih Lanjut
             </a>
           </div>
-          <div className="mobile-only hero-facts" data-aos="fade-up" data-aos-delay="500">
+          <div className="mobile-only hero-facts hero-animate-4">
             <div className="fact-item">
               <div className="fact-value">0,1%</div>
               <div className="fact-label">Kandungan PHMB</div>
@@ -68,7 +66,7 @@ export default function Hero() {
               <div className="fact-label">Praktis dipakai</div>
             </div>
           </div>
-          <p className="hero-info desktop-only" data-aos="fade-up" data-aos-delay="500">
+          <p className="hero-info desktop-only hero-animate-4">
             PHMB 0,1% · Netto 100 ml
           </p>
         </div>

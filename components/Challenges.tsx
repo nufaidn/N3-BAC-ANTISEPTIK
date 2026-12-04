@@ -1,4 +1,5 @@
 import { AlertTriangle, Clock, Pill, Skull } from "lucide-react";
+import Reveal from "./Reveal";
 
 const CHALLENGES = [
   {
@@ -27,7 +28,7 @@ export default function Challenges() {
   return (
     <section className="challenges" id="tantangan">
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
+        <Reveal as="div" className="section-header">
           <p className="section-tag">Masalah Umum</p>
           <h2 className="section-title">
             Tantangan Dalam<br />Perawatan Luka
@@ -35,16 +36,16 @@ export default function Challenges() {
           <p className="section-sub">
             Perawatan luka yang tepat penting untuk menjaga kebersihan dan mendukung proses pemulihan — berikut hal yang perlu diperhatikan.
           </p>
-        </div>
+        </Reveal>
         <div className="challenges-grid">
           {CHALLENGES.map((item, i) => (
-            <article className="challenge-card" data-aos="fade-up" data-aos-delay={String(i * 150)} data-aos-duration="800" key={item.title}>
+            <Reveal as="article" key={item.title} className="challenge-card" delay={i * 80}>
               <div className="challenge-icon">
                 <item.icon />
               </div>
               <h3>{item.title}</h3>
               <p>{item.desc}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import Image from "next/image";
+import Reveal from "./Reveal";
 
 const CHECKS = [
   "Antimikroba spektrum luas dengan aktivitas terhadap mikroorganisme tertentu, termasuk bakteri dan beberapa jenis jamur.",
@@ -11,29 +11,6 @@ const CHECKS = [
 ];
 
 export default function MengenalPHMB() {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!card || hasAnimated) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            card.classList.add("animate-in");
-            setHasAnimated(true);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, [hasAnimated]);
-
   return (
     <section className="phmb-intro" id="mengenal-phmb">
       <div className="phmb-intro-bg">
@@ -51,23 +28,23 @@ export default function MengenalPHMB() {
       </div>
       <div className="container">
         <div className="phmb-intro-inner">
-          <div className="phmb-intro-card" ref={cardRef}>
-            <p className="phmb-intro-badge animate-reveal">SOLUSI N3 BAC</p>
-            <h2 className="phmb-intro-title animate-reveal">Mengenal PHMB</h2>
-            <p className="phmb-intro-lead animate-reveal">
+          <Reveal as="div" className="phmb-intro-card">
+            <p className="phmb-intro-badge">SOLUSI N3 BAC</p>
+            <h2 className="phmb-intro-title">Mengenal PHMB</h2>
+            <p className="phmb-intro-lead">
               N3 BAC berbasis PHMB (Polyhexamethylene Biguanide), antimikroba spektrum luas yang membantu membersihkan area luka dan menjaga kebersihannya selama proses pemulihan.
             </p>
-            <ul className="phmb-intro-checks animate-reveal">
+            <ul className="phmb-intro-checks">
               {CHECKS.map((text, i) => (
-                <li key={text} style={{ animationDelay: `${i * 100}ms` }}>
+                <Reveal as="li" key={text} delay={i * 80}>
                   <span className="phmb-intro-check">
                     <Check />
                   </span>
                   {text}
-                </li>
+                </Reveal>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

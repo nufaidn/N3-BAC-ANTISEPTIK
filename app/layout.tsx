@@ -18,7 +18,17 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" data-scroll-behavior="smooth" className={plusJakarta.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <noscript>
+          <style>{`
+            [data-reveal] {
+              opacity: 1 !important;
+              transform: none !important;
+            }
+          `}</style>
+        </noscript>
+      </body>
     </html>
   );
 }
