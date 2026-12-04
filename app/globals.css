@@ -849,16 +849,17 @@ button {
 }
 
 .btn-hero-primary {
-    background: var(--gradient-blue);
+    background: linear-gradient(135deg, #4AB3C9 0%, #3A9DB5 100%);
     color: var(--white);
     padding: 16px 32px;
-    box-shadow: 0 8px 20px rgba(0,180,216,0.28);
+    box-shadow: 0 8px 20px rgba(74,179,201,0.28);
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 300ms cubic-bezier(0.23,1,0.32,1), box-shadow 300ms cubic-bezier(0.23,1,0.32,1);
 }
 
 .btn-hero-primary:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, #034A94 0%, #48CAE4 100%);
-    box-shadow: 0 10px 24px rgba(0,180,216,0.35);
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #3A9DB5 0%, #5AC3D9 100%);
+    box-shadow: 0 12px 28px rgba(74,179,201,0.4);
 }
 
 .btn-hero-primary:active {
@@ -875,10 +876,12 @@ button {
     color: var(--blue);
     border: 2px solid var(--blue);
     padding: 14px 28px;
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 300ms cubic-bezier(0.23,1,0.32,1), border-color 300ms cubic-bezier(0.23,1,0.32,1);
 }
 
 .btn-hero-secondary:hover {
     background: #E8F4FC;
+    transform: translateY(-4px);
 }
 
 .btn-hero-secondary:active {
@@ -1039,14 +1042,27 @@ button {
     }
 
     .btn-hero-primary {
-        background: linear-gradient(90deg, #0A5CC4, #0092D8);
-        box-shadow: 0 10px 22px rgba(10,92,196,0.28);
+        background: linear-gradient(90deg, #4AB3C9, #3A9DB5);
+        box-shadow: 0 10px 22px rgba(74,179,201,0.28);
+        transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 300ms cubic-bezier(0.23,1,0.32,1), box-shadow 300ms cubic-bezier(0.23,1,0.32,1);
+    }
+
+    .btn-hero-primary:hover {
+        transform: translateY(-4px);
+        background: linear-gradient(90deg, #3A9DB5, #5AC3D9);
+        box-shadow: 0 12px 28px rgba(74,179,201,0.4);
     }
 
     .btn-hero-secondary {
         background: #FFFFFF;
         border: 1.5px solid #0A5CC4;
         color: #0A5CC4;
+        transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 300ms cubic-bezier(0.23,1,0.32,1), border-color 300ms cubic-bezier(0.23,1,0.32,1);
+    }
+
+    .btn-hero-secondary:hover {
+        background: #E8F4FC;
+        transform: translateY(-4px);
     }
 
     .hero-info {
@@ -2653,8 +2669,8 @@ button {
 }
 
 .mkt-icon img.mkt-img-tokopedia {
-    width: 40px;
-    height: 40px;
+    width: 28px;
+    height: 28px;
 }
 
 /* Tokopedia logo (dibesarkan khusus di section Hubungi Kami) */
