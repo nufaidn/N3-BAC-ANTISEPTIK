@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: "#mengenal-phmb", label: "Mengenal PHMB" },
   { href: "#mengapa-phmb", label: "Mengapa PHMB" },
   { href: "#jenis-luka", label: "Indikasi" },
+  { href: "#edukasi", label: "Edukasi" },
   { href: "#testimoni", label: "Testimoni" },
 ];
 

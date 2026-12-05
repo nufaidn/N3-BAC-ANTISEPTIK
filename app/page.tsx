@@ -4,6 +4,7 @@ import Challenges from "@/components/Challenges";
 import MengenalPHMB from "@/components/MengenalPHMB";
 import Generation from "@/components/Generation";
 import WoundTypes from "@/components/WoundTypes";
+import VideoEducation from "@/components/VideoEducation";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -24,6 +25,7 @@ export default function Home() {
         <MengenalPHMB />
         <Generation />
         <WoundTypes />
+        <VideoEducation />
         <Testimonials />
         <Contact />
       </main>
