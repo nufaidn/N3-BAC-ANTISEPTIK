@@ -32,7 +32,7 @@ const MARKETPLACES = [
   },
 ];
 
-const PRODUCT_IMAGE = "https://res.cloudinary.com/yy5fen2q/image/upload/v1796176605/Gemini_Generated_Image_740oad740oad740o_n1af2q.jpg";
+const PRODUCT_IMAGE = "https://res.cloudinary.com/yy5fen2q/image/upload/v1796433717/Gemini_Generated_Image_6o3ffe6o3ffe6o3f_lhxucq.jpg";
 
 export default function Contact() {
   const [isModalOpen, setIsModalOpen] = useState(false);
