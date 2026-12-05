@@ -15,7 +15,7 @@ export default function MengenalPHMB() {
     <section className="phmb-intro" id="mengenal-phmb">
       <div className="phmb-intro-bg">
         <Image
-          src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796110494/Gemini_Generated_Image_pboa5opboa5opboa_jvyhvp.jpg"
+          src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796438325/Semprotan_Antiseptik_N3_Bac_di_Spa_Bersih_ntkjum.png"
           alt=""
           fill
           className="phmb-intro-bg-img"
