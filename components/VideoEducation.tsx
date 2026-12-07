@@ -9,22 +9,11 @@ import { VIDEOS, Video } from "@/data/videos";
 export default function VideoEducation() {
   if (VIDEOS.length === 0) return null;
 
-  const featuredVideo = VIDEOS.find((v) => v.featured) || VIDEOS[0];
-  const otherVideos = VIDEOS.filter((v) => v.id !== featuredVideo.id);
-  const categories = Array.from(new Set(VIDEOS.map((v) => v.category)));
-  const showFilter = categories.length > 1;
-
-  const [selectedCategory, setSelectedCategory] = useState("Semua");
   const [activeVideo, setActiveVideo] = useState<Video | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
-
-  const filteredVideos =
-    selectedCategory === "Semua"
-      ? otherVideos
-      : otherVideos.filter((v) => v.category === selectedCategory);
 
   const openModal = (video: Video) => {
     lastFocusedElementRef.current = document.activeElement as HTMLElement;
@@ -82,14 +71,14 @@ export default function VideoEducation() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: featuredVideo.title,
-    description: featuredVideo.description,
-    thumbnailUrl: featuredVideo.thumbnail,
-    uploadDate: "2024-01-01T00:00:00Z", // Static date to avoid hydration mismatch
-    duration: featuredVideo.duration,
-    ...(featuredVideo.provider === "youtube"
-      ? { embedUrl: `https://www.youtube-nocookie.com/embed/${featuredVideo.videoId}` }
-      : { contentUrl: featuredVideo.src }),
+    name: VIDEOS[0].title,
+    description: VIDEOS[0].description,
+    thumbnailUrl: VIDEOS[0].thumbnail,
+    uploadDate: "2024-01-01T00:00:00Z",
+    duration: VIDEOS[0].duration,
+    ...(VIDEOS[0].provider === "youtube"
+      ? { embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEOS[0].videoId}` }
+      : { contentUrl: VIDEOS[0].src }),
   };
 
   return (
@@ -98,56 +87,20 @@ export default function VideoEducation() {
       <section className="video-education" id="edukasi">
         <div className="container">
           <Reveal as="div" className="video-education-header">
-            <span className="video-education-badge">EDUKASI</span>
-            <h2 className="video-education-title">Pelajari Lebih Lanjut Tentang N3 BAC</h2>
+            <h2 className="video-education-title">Seru-seruan Bareng N3 BAC</h2>
             <p className="video-education-lead">
-              Video singkat untuk membantu Anda memahami cara pakai dan manfaat produk.
+              Konten seru, BTS, dan momen lucu yang bikin hari kamu lebih cerah.
             </p>
           </Reveal>
 
-          {/* Featured Video */}
-          <Reveal as="div" className="featured-video">
-            <div className="featured-video-content">
-              <VideoCard video={featuredVideo} isFeatured onPlay={() => openModal(featuredVideo)} />
-            </div>
-          </Reveal>
-
-          {/* Category Filter */}
-          {showFilter && (
-            <Reveal as="div" className="video-filters">
-              <button
-                className={`filter-chip ${selectedCategory === "Semua" ? "active" : ""}`}
-                onClick={() => setSelectedCategory("Semua")}
-              >
-                Semua
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  className={`filter-chip ${selectedCategory === cat ? "active" : ""}`}
-                  onClick={() => setSelectedCategory(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
-            </Reveal>
-          )}
-
-          {/* Video Grid */}
-          <div className="video-grid">
-            {filteredVideos.map((video, index) => (
-              <Reveal key={video.id} delay={index * 80}>
-                <VideoCard
-                  video={video}
-                  onPlay={() => openModal(video)}
-                />
+          {/* Masonry Grid Layout */}
+          <div className="fun-content-grid">
+            {VIDEOS.map((video, index) => (
+              <Reveal key={video.id} delay={index * 100}>
+                <FunCard video={video} onPlay={() => openModal(video)} />
               </Reveal>
             ))}
           </div>
-
-          <p className="video-note">
-            Video bersifat edukatif. Baca label dan ikuti petunjuk penggunaan pada kemasan.
-          </p>
         </div>
       </section>
 
@@ -187,39 +140,40 @@ export default function VideoEducation() {
   );
 }
 
-interface VideoCardProps {
+interface FunCardProps {
   video: Video;
-  isFeatured?: boolean;
   onPlay: () => void;
 }
 
-function VideoCard({ video, isFeatured, onPlay }: VideoCardProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+function FunCard({ video, onPlay }: FunCardProps) {
+  const sizeClass = video.cardSize || "small";
 
   return (
     <button
-      className={`video-card ${isFeatured ? "featured" : ""}`}
+      className={`fun-card fun-card--${sizeClass}`}
       onClick={onPlay}
       aria-label={`Putar video: ${video.title}`}
     >
-      <div className="video-thumbnail">
+      <div className="fun-card-thumbnail">
         <Image
           src={video.thumbnail}
           alt={video.title}
           fill
-          className="video-thumbnail-img"
+          className="fun-card-img"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           loading="lazy"
-          onLoad={() => setIsLoaded(true)}
         />
-        <div className="video-play-button">
-          <Play size={24} fill="#0A5CC4" color="#0A5CC4" />
+        <div className="fun-card-play-overlay">
+          <div className="fun-card-play-button">
+            <Play size={24} fill="#FFFFFF" color="#FFFFFF" />
+          </div>
         </div>
-        <span className="video-duration">{video.duration}</span>
+        <span className="fun-card-duration">{video.duration}</span>
+        <span className="fun-card-category">{video.category}</span>
       </div>
-      <div className="video-info">
-        <h3 className="video-title">{video.title}</h3>
-        <p className="video-description">{video.description}</p>
+      <div className="fun-card-content">
+        <h3 className="fun-card-title">{video.title}</h3>
+        <p className="fun-card-description">{video.description}</p>
       </div>
     </button>
   );
