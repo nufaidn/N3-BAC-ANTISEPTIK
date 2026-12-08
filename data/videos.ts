@@ -7,14 +7,17 @@ export interface Video {
   category: string;
   duration: string;
   provider: VideoProvider;
-  videoId?: string; // For YouTube
-  src?: string; // For file (MP4/WebM)
+  videoId?: string; // For YouTube videos
+  src?: string; // For local file (MP4/WebM)
   thumbnail: string;
-  cardSize?: "large" | "medium" | "small"; // For masonry layout
 }
 
-// TODO: Ganti dengan video asli dan thumbnail yang berbeda
-// Placeholder menggunakan warna solid berbeda untuk setiap card
+/**
+ * Educational and fun content videos for the N3 BAC section
+ * 
+ * All videos use the same video source (konten_1_n3_yxuxuq.mp4)
+ * Thumbnails are extracted from different timestamps of the video using Cloudinary's video preview feature
+ */
 export const VIDEOS: Video[] = [
   {
     id: "video-1",
@@ -24,8 +27,7 @@ export const VIDEOS: Video[] = [
     duration: "1:45",
     provider: "file",
     src: "https://res.cloudinary.com/dtsrtikhr/video/upload/v1796628629/konten_1_n3_yxuxuq.mp4",
-    thumbnail: "https://placehold.co/400x600/0A5CC4/FFFFFF?text=BTS+N3+BAC",
-    cardSize: "medium",
+    thumbnail: "https://res.cloudinary.com/dtsrtikhr/video/upload/ar_9:16,c_fill/so_0s/konten_1_n3_yxuxuq.jpg",
   },
   {
     id: "video-2",
@@ -35,8 +37,7 @@ export const VIDEOS: Video[] = [
     duration: "2:15",
     provider: "file",
     src: "https://res.cloudinary.com/dtsrtikhr/video/upload/v1796628629/konten_1_n3_yxuxuq.mp4",
-    thumbnail: "https://placehold.co/400x600/48CAE4/FFFFFF?text=Fun+Moments",
-    cardSize: "medium",
+    thumbnail: "https://res.cloudinary.com/dtsrtikhr/video/upload/ar_9:16,c_fill/so_15s/konten_1_n3_yxuxuq.jpg",
   },
   {
     id: "video-3",
@@ -46,7 +47,6 @@ export const VIDEOS: Video[] = [
     duration: "1:30",
     provider: "file",
     src: "https://res.cloudinary.com/dtsrtikhr/video/upload/v1796628629/konten_1_n3_yxuxuq.mp4",
-    thumbnail: "https://placehold.co/400x600/F05A28/FFFFFF?text=Creative",
-    cardSize: "medium",
+    thumbnail: "https://res.cloudinary.com/dtsrtikhr/video/upload/ar_9:16,c_fill/so_30s/konten_1_n3_yxuxuq.jpg",
   },
 ];

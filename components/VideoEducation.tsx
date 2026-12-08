@@ -1,35 +1,37 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
-import { Play, X } from "lucide-react";
-import Reveal from "./Reveal";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { X } from "lucide-react";
 import { VIDEOS, Video } from "@/data/videos";
+import VideoArcCarousel from "@/components/VideoArcCarousel";
 
+/**
+ * VideoEducation Component
+ *
+ * Displays the Edukasi section ("Seru-seruan Bareng N3 BAC") with a 3D arc
+ * video carousel and an accessible portrait modal video player.
+ */
 export default function VideoEducation() {
-  if (VIDEOS.length === 0) return null;
-
   const [activeVideo, setActiveVideo] = useState<Video | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
 
-  const openModal = (video: Video) => {
+  const openModal = useCallback((video: Video) => {
     lastFocusedElementRef.current = document.activeElement as HTMLElement;
     setActiveVideo(video);
     setIsModalOpen(true);
     document.body.style.overflow = "hidden";
-  };
+  }, []);
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setIsModalOpen(false);
     setActiveVideo(null);
     document.body.style.overflow = "";
     lastFocusedElementRef.current?.focus();
-  };
+  }, []);
 
-  // Focus trap for modal
   useEffect(() => {
     if (!isModalOpen || !modalRef.current) return;
 
@@ -37,11 +39,13 @@ export default function VideoEducation() {
     const focusableElements = modal.querySelectorAll(
       'button:not([disabled]), [tabindex]:not([tabindex="-1"])'
     );
-    const firstElement = focusableElements[0] as HTMLElement;
-    const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+    const firstElement = focusableElements[0] as HTMLElement | undefined;
+    const lastElement = focusableElements[focusableElements.length - 1] as
+      | HTMLElement
+      | undefined;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Tab") {
+      if (e.key === "Tab" && firstElement && lastElement) {
         if (e.shiftKey) {
           if (document.activeElement === firstElement) {
             e.preventDefault();
@@ -59,122 +63,133 @@ export default function VideoEducation() {
       }
     };
 
-    modal.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
     closeButtonRef.current?.focus();
 
     return () => {
-      modal.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isModalOpen]);
+  }, [isModalOpen, closeModal]);
 
-  // Generate JSON-LD structured data
+  if (VIDEOS.length === 0) return null;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: VIDEOS[0].title,
-    description: VIDEOS[0].description,
-    thumbnailUrl: VIDEOS[0].thumbnail,
+    name: VIDEOS[0]?.title,
+    description: VIDEOS[0]?.description,
+    thumbnailUrl: VIDEOS[0]?.thumbnail,
     uploadDate: "2024-01-01T00:00:00Z",
-    duration: VIDEOS[0].duration,
-    ...(VIDEOS[0].provider === "youtube"
+    duration: VIDEOS[0]?.duration,
+    ...(VIDEOS[0]?.provider === "youtube" && VIDEOS[0]?.videoId
       ? { embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEOS[0].videoId}` }
-      : { contentUrl: VIDEOS[0].src }),
+      : VIDEOS[0]?.src
+        ? { contentUrl: VIDEOS[0].src }
+        : {}),
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} suppressHydrationWarning />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        suppressHydrationWarning
+      />
+
       <section className="video-education" id="edukasi">
-        <div className="container">
-          <Reveal as="div" className="video-education-header">
-            <h2 className="video-education-title">Seru-seruan Bareng N3 BAC</h2>
+        <div className="video-education-header-wrapper">
+          <div className="video-education-header">
+            <h2 className="video-education-title">
+              Seru-seruan Bareng N3 BAC
+            </h2>
             <p className="video-education-lead">
               Konten seru, BTS, dan momen lucu yang bikin hari kamu lebih cerah.
             </p>
-          </Reveal>
-
-          {/* Masonry Grid Layout */}
-          <div className="fun-content-grid">
-            {VIDEOS.map((video, index) => (
-              <Reveal key={video.id} delay={index * 100}>
-                <FunCard video={video} onPlay={() => openModal(video)} />
-              </Reveal>
-            ))}
           </div>
         </div>
+
+        <VideoArcCarousel videos={VIDEOS} onPlayVideo={openModal} />
       </section>
 
-      {/* Video Modal */}
       {isModalOpen && activeVideo && (
-        <div className="video-modal-overlay" onClick={closeModal}>
-          <div className="video-modal-content" onClick={(e) => e.stopPropagation()} ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button
-              className="video-modal-close"
-              onClick={closeModal}
-              ref={closeButtonRef}
-              aria-label="Tutup video"
-            >
-              <X size={24} />
-            </button>
-            <h3 id="modal-title" className="sr-only">{activeVideo.title}</h3>
-            <div className="video-modal-player">
-              {activeVideo.provider === "youtube" && activeVideo.videoId && (
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?rel=0&modestbranding=1&autoplay=1`}
-                  title={activeVideo.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="video-iframe"
-                />
-              )}
-              {activeVideo.provider === "file" && activeVideo.src && (
-                <video controls autoPlay className="video-player">
-                  <source src={activeVideo.src} type="video/mp4" />
-                </video>
-              )}
-            </div>
-          </div>
-        </div>
+        <VideoModal
+          video={activeVideo}
+          onClose={closeModal}
+          modalRef={modalRef}
+          closeButtonRef={closeButtonRef}
+        />
       )}
     </>
   );
 }
 
-interface FunCardProps {
+interface VideoModalProps {
   video: Video;
-  onPlay: () => void;
+  onClose: () => void;
+  modalRef: React.RefObject<HTMLDivElement | null>;
+  closeButtonRef: React.RefObject<HTMLButtonElement | null>;
 }
 
-function FunCard({ video, onPlay }: FunCardProps) {
-  const sizeClass = video.cardSize || "small";
-
+/**
+ * VideoModal Component
+ * Portrait video player in modal with keyboard navigation
+ */
+function VideoModal({
+  video,
+  onClose,
+  modalRef,
+  closeButtonRef,
+}: VideoModalProps) {
   return (
-    <button
-      className={`fun-card fun-card--${sizeClass}`}
-      onClick={onPlay}
-      aria-label={`Putar video: ${video.title}`}
+    <div
+      className="video-modal-overlay"
+      onClick={onClose}
+      role="presentation"
     >
-      <div className="fun-card-thumbnail">
-        <Image
-          src={video.thumbnail}
-          alt={video.title}
-          fill
-          className="fun-card-img"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          loading="lazy"
-        />
-        <div className="fun-card-play-overlay">
-          <div className="fun-card-play-button">
-            <Play size={24} fill="#FFFFFF" color="#FFFFFF" />
-          </div>
+      <div
+        className="video-modal-content"
+        style={{
+          maxHeight: "calc(100vh - 48px)",
+          width: "min(480px, calc((100vh - 48px) * 9 / 16))",
+        }}
+        onClick={(e) => e.stopPropagation()}
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="video-modal-title"
+      >
+        <button
+          onClick={onClose}
+          ref={closeButtonRef}
+          className="video-modal-close"
+          aria-label="Tutup video"
+          type="button"
+        >
+          <X size={20} color="#12263F" />
+        </button>
+
+        <h3 id="video-modal-title" className="sr-only">
+          {video.title}
+        </h3>
+
+        <div className="video-modal-player">
+          {video.provider === "youtube" && video.videoId && (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${video.videoId}?rel=0&modestbranding=1&autoplay=1`}
+              title={video.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="video-iframe"
+            />
+          )}
+          {video.provider === "file" && video.src && (
+            <video controls autoPlay className="video-player">
+              <source src={video.src} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          )}
         </div>
-        <span className="fun-card-duration">{video.duration}</span>
-        <span className="fun-card-category">{video.category}</span>
       </div>
-      <div className="fun-card-content">
-        <h3 className="fun-card-title">{video.title}</h3>
-        <p className="fun-card-description">{video.description}</p>
-      </div>
-    </button>
+    </div>
   );
 }
