@@ -69,20 +69,22 @@ function wrapOffset(value: number, totalWidth: number): number {
  * VideoArcCarousel Component
  *
  * 3D cylindrical arc carousel for portrait videos:
- * - Uses requestAnimationFrame (client-only) for smooth, continuous auto-scroll
- * - Smooth touch/pointer swipe with inertia & deceleration
+ * - Pauses requestAnimationFrame automatically when off-screen (IntersectionObserver)
+ * - Caches container width to avoid per-frame layout thrashing
+ * - Smooth touch/pointer swipe with inertia & vertical-scroll friendly axis lock
  * - Seamless modular wrap so cards extend past both viewport edges
  * - Center card faces forward at scale 1; edge cards scale down & rotate inward
- * - Top/bottom edges form a smooth symmetric arc
- * - Pauses on hover/drag
  * - Respects prefers-reduced-motion (falls back to standard horizontal scroll)
  */
 export default function VideoArcCarousel({
   videos,
   onPlayVideo,
 }: VideoArcCarouselProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const containerWidthRef = useRef<number>(0);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const prevZIndexRef = useRef<number[]>([]);
 
   // Animation & smooth swipe state
   const offsetRef = useRef<number>(0);
@@ -95,10 +97,12 @@ export default function VideoArcCarousel({
   const didSwipeRef = useRef<boolean>(false);
   const activePointerIdRef = useRef<number | null>(null);
   const dragStartXRef = useRef<number>(0);
+  const dragStartYRef = useRef<number>(0);
   const dragLastXRef = useRef<number>(0);
   const dragLastTimeRef = useRef<number>(0);
 
   const [isHovering, setIsHovering] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [viewportMode, setViewportMode] = useState<ViewportMode>("desktop");
   const [centerIndex, setCenterIndex] = useState<number>(0);
@@ -118,7 +122,7 @@ export default function VideoArcCarousel({
   const cardSpacing = metrics.cardWidth + metrics.gap;
   const totalWidth = baseVideos.length * cardSpacing;
 
-  // Client mount + media queries
+  // Client mount + media queries + cached container width
   useEffect(() => {
     setMounted(true);
 
@@ -128,20 +132,54 @@ export default function VideoArcCarousel({
       setPrefersReducedMotion(e.matches);
     motionQuery.addEventListener("change", onMotionChange);
 
-    const updateViewport = () => {
+    const updateViewportAndWidth = () => {
       const w = window.innerWidth;
       if (w < 640) setViewportMode("mobile");
       else if (w < 1024) setViewportMode("tablet");
       else setViewportMode("desktop");
+
+      if (containerRef.current) {
+        containerWidthRef.current = containerRef.current.clientWidth;
+      }
     };
 
-    updateViewport();
-    window.addEventListener("resize", updateViewport);
+    updateViewportAndWidth();
+    window.addEventListener("resize", updateViewportAndWidth, { passive: true });
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+      resizeObserver = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          containerWidthRef.current = entry.contentRect.width;
+        }
+      });
+      resizeObserver.observe(containerRef.current);
+    }
 
     return () => {
       motionQuery.removeEventListener("change", onMotionChange);
-      window.removeEventListener("resize", updateViewport);
+      window.removeEventListener("resize", updateViewportAndWidth);
+      resizeObserver?.disconnect();
     };
+  }, []);
+
+  // Pause rAF loop when carousel is scrolled off-screen to keep page scrolling smooth on mobile
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsVisible(entry.isIntersecting);
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // Reset offset to 0 on viewport mode change so card 0 starts centered
@@ -151,13 +189,11 @@ export default function VideoArcCarousel({
     velocityRef.current = 0;
   }, [mounted, viewportMode]);
 
-  // Apply 3D arc transforms directly to card DOM nodes for 60fps performance
+  // Apply 3D arc transforms directly to card DOM nodes without reading layout
   const applyArcTransforms = useCallback(() => {
-    const container = containerRef.current;
-    if (!container || totalWidth === 0) return;
-
-    const containerWidth = container.clientWidth;
-    if (containerWidth === 0) return;
+    const containerWidth =
+      containerWidthRef.current || containerRef.current?.clientWidth || 0;
+    if (containerWidth === 0 || totalWidth === 0) return;
 
     const halfWidth = containerWidth / 2;
     const halfTotal = totalWidth / 2;
@@ -173,11 +209,13 @@ export default function VideoArcCarousel({
       if (prefersReducedMotion) {
         el.style.transform = "none";
         el.style.opacity = "1";
-        el.style.zIndex = "1";
+        if (prevZIndexRef.current[i] !== 1) {
+          el.style.zIndex = "1";
+          prevZIndexRef.current[i] = 1;
+        }
         continue;
       }
 
-      // Modular wrapped distance from viewport center in [-halfTotal, halfTotal)
       let distFromCenter = wrapOffset(i * cardSpacing - currentOffset, totalWidth);
       if (distFromCenter >= halfTotal) {
         distFromCenter -= totalWidth;
@@ -205,20 +243,28 @@ export default function VideoArcCarousel({
 
       const cardLeftX = halfWidth + distFromCenter - metrics.cardWidth / 2;
 
-      el.style.transform = `translate3d(${cardLeftX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-      el.style.opacity = String(opacity);
-      el.style.zIndex = String(zIndex);
+      el.style.transform = `translate3d(${cardLeftX.toFixed(1)}px, ${translateY.toFixed(1)}px, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      el.style.opacity = opacity.toFixed(2);
+      if (prevZIndexRef.current[i] !== zIndex) {
+        el.style.zIndex = String(zIndex);
+        prevZIndexRef.current[i] = zIndex;
+      }
     }
 
     setCenterIndex((prev) => (prev !== closestIdx ? closestIdx : prev));
   }, [baseVideos.length, cardSpacing, metrics, totalWidth, prefersReducedMotion]);
 
-  // RequestAnimationFrame loop: smooth auto-scroll + swipe inertia decay
+  // RequestAnimationFrame loop: runs only while visible in viewport
   useEffect(() => {
     if (!mounted) return;
 
     if (prefersReducedMotion) {
       applyArcTransforms();
+      return;
+    }
+
+    if (!isVisible) {
+      lastTimeRef.current = null;
       return;
     }
 
@@ -230,13 +276,11 @@ export default function VideoArcCarousel({
       lastTimeRef.current = timestamp;
 
       if (!isDraggingRef.current && totalWidth > 0) {
-        // Apply swipe inertia if user just flicked
         if (Math.abs(velocityRef.current) > 4) {
           offsetRef.current = wrapOffset(
             offsetRef.current + velocityRef.current * dt,
             totalWidth
           );
-          // Exponential friction for natural, silky deceleration
           velocityRef.current *= Math.exp(-5.5 * dt);
         } else {
           velocityRef.current = 0;
@@ -263,6 +307,7 @@ export default function VideoArcCarousel({
     };
   }, [
     mounted,
+    isVisible,
     isHovering,
     prefersReducedMotion,
     metrics.speedPxPerSec,
@@ -270,7 +315,7 @@ export default function VideoArcCarousel({
     applyArcTransforms,
   ]);
 
-  // Pointer drag / touch swipe handlers with 6px deadzone + velocity tracking
+  // Pointer drag / touch swipe handlers with 6px deadzone + vertical-scroll axis lock
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (prefersReducedMotion || e.button !== 0) return;
     activePointerIdRef.current = e.pointerId;
@@ -278,6 +323,7 @@ export default function VideoArcCarousel({
     didSwipeRef.current = false;
 
     dragStartXRef.current = e.clientX;
+    dragStartYRef.current = e.clientY;
     dragLastXRef.current = e.clientX;
     dragLastTimeRef.current = performance.now();
     velocityRef.current = 0;
@@ -294,8 +340,14 @@ export default function VideoArcCarousel({
 
     const now = performance.now();
     const dxFromStart = Math.abs(e.clientX - dragStartXRef.current);
+    const dyFromStart = Math.abs(e.clientY - dragStartYRef.current);
 
     if (!isDraggingRef.current) {
+      // If user is scrolling vertically, release pointer tracking immediately
+      if (dyFromStart > 8 && dyFromStart > dxFromStart) {
+        activePointerIdRef.current = null;
+        return;
+      }
       if (dxFromStart <= 6) return;
       isDraggingRef.current = true;
       didSwipeRef.current = true;
@@ -310,7 +362,6 @@ export default function VideoArcCarousel({
 
     offsetRef.current = wrapOffset(offsetRef.current + dx, totalWidth);
 
-    // Smooth instantaneous velocity estimate (capped for comfortable glide)
     const instantVelocity = Math.max(-1800, Math.min(1800, dx / dt));
     velocityRef.current = velocityRef.current * 0.35 + instantVelocity * 0.65;
 
@@ -344,6 +395,7 @@ export default function VideoArcCarousel({
 
   return (
     <div
+      ref={rootRef}
       className="arc-carousel-root"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
@@ -519,9 +571,28 @@ export default function VideoArcCarousel({
           will-change: transform;
         }
 
-        .arc-card:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 24px 48px -12px rgba(5, 99, 193, 0.32);
+        @media (hover: hover) {
+          .arc-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px -12px rgba(5, 99, 193, 0.32);
+          }
+
+          .arc-card:hover :global(.arc-card-img) {
+            transform: scale(1.05);
+          }
+
+          .arc-card:hover .arc-card-play {
+            opacity: 1;
+          }
+
+          .arc-card:hover .arc-card-play-btn {
+            transform: scale(1.08);
+          }
+
+          .arc-card:hover .arc-card-pill {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
 
         .arc-card:focus-visible {
@@ -539,10 +610,6 @@ export default function VideoArcCarousel({
         .arc-card :global(.arc-card-img) {
           object-fit: cover;
           transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .arc-card:hover :global(.arc-card-img) {
-          transform: scale(1.05);
         }
 
         .arc-card-vignette {
@@ -568,7 +635,6 @@ export default function VideoArcCarousel({
           pointer-events: none;
         }
 
-        .arc-card:hover .arc-card-play,
         .arc-card--center .arc-card-play {
           opacity: 1;
         }
@@ -577,7 +643,7 @@ export default function VideoArcCarousel({
           width: 48px;
           height: 48px;
           border-radius: 50%;
-          background: rgba(255, 255, 255, 0.22);
+          background: rgba(255, 255, 255, 0.24);
           backdrop-filter: blur(10px);
           border: 1px solid rgba(255, 255, 255, 0.38);
           display: flex;
@@ -585,10 +651,6 @@ export default function VideoArcCarousel({
           justify-content: center;
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
           transition: transform 250ms ease;
-        }
-
-        .arc-card:hover .arc-card-play-btn {
-          transform: scale(1.08);
         }
 
         .arc-card-pill {
@@ -601,7 +663,7 @@ export default function VideoArcCarousel({
           gap: 6px;
           padding: 7px 10px;
           border-radius: 9999px;
-          background: rgba(15, 23, 42, 0.72);
+          background: rgba(15, 23, 42, 0.74);
           backdrop-filter: blur(10px);
           border: 1px solid rgba(255, 255, 255, 0.16);
           color: #ffffff;
@@ -611,7 +673,6 @@ export default function VideoArcCarousel({
           pointer-events: none;
         }
 
-        .arc-card:hover .arc-card-pill,
         .arc-card--center .arc-card-pill {
           opacity: 1;
           transform: translateY(0);
@@ -664,6 +725,23 @@ export default function VideoArcCarousel({
           .arc-card-slot {
             margin-top: -126px;
           }
+
+          .arc-card {
+            box-shadow: 0 10px 22px -10px rgba(18, 38, 63, 0.24);
+          }
+
+          .arc-card-play-btn,
+          .arc-card-pill {
+            backdrop-filter: none;
+          }
+
+          .arc-card-play-btn {
+            background: rgba(15, 23, 42, 0.55);
+          }
+
+          .arc-card-pill {
+            background: rgba(15, 23, 42, 0.86);
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -673,14 +751,6 @@ export default function VideoArcCarousel({
           .arc-card-play-btn,
           .arc-card-pill {
             transition: none;
-          }
-
-          .arc-card:hover {
-            transform: none;
-          }
-
-          .arc-card:hover :global(.arc-card-img) {
-            transform: none;
           }
 
           .arc-card-pill {
