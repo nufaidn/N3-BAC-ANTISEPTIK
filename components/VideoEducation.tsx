@@ -2,8 +2,12 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { X } from "lucide-react";
+import { Caveat } from "next/font/google";
 import { VIDEOS, Video } from "@/data/videos";
 import VideoArcCarousel from "@/components/VideoArcCarousel";
+import Reveal from "@/components/Reveal";
+
+const caveat = Caveat({ subsets: ["latin"], weight: "700" });
 
 /**
  * VideoEducation Component
@@ -14,6 +18,9 @@ import VideoArcCarousel from "@/components/VideoArcCarousel";
 export default function VideoEducation() {
   const [activeVideo, setActiveVideo] = useState<Video | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  const [navRequest, setNavRequest] = useState<{ index: number; seq: number } | null>(null);
+  const [carouselReady, setCarouselReady] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
@@ -31,6 +38,14 @@ export default function VideoEducation() {
     document.body.style.overflow = "";
     lastFocusedElementRef.current?.focus();
   }, []);
+
+  useEffect(() => {
+    if (carouselReady) return;
+    const timer = window.setTimeout(() => {
+      setCarouselReady(true);
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [carouselReady]);
 
   useEffect(() => {
     if (!isModalOpen || !modalRef.current) return;
@@ -96,19 +111,103 @@ export default function VideoEducation() {
         suppressHydrationWarning
       />
 
-      <section className="video-education" id="edukasi">
-        <div className="video-education-header-wrapper">
-          <div className="video-education-header">
+      <section className="video-education" id="video">
+        <div className="video-education-wrapper">
+          {/* Decorative background elements */}
+          <div className="video-education-bg-blobs">
+            <div className="video-education-blob video-education-blob-1" />
+            <div className="video-education-blob video-education-blob-2" />
+            <div className="video-education-blob video-education-blob-3" />
+          </div>
+
+          {/* Header with badge and title */}
+          <Reveal as="div" className="video-education-header">
+            {/* Badge pill */}
+            <div className="video-education-badge">
+              <span className="video-education-badge-icon">🎬</span>
+              <span className="video-education-badge-text">Edukasi & Behind the Scenes</span>
+            </div>
+
+            {/* Title with colored accent */}
             <h2 className="video-education-title">
-              Seru-seruan Bareng N3 BAC
+              Seru-seruan Bareng{" "}
+              <span className="video-education-title-accent">N3 BAC</span>
             </h2>
+
+            {/* Decorative handwritten annotation */}
+            <div className="video-education-annotation">
+              <svg
+                width="120"
+                height="80"
+                viewBox="0 0 120 80"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="video-education-annotation-svg"
+                aria-hidden="true"
+              >
+                {/* Curved arrow */}
+                <path
+                  d="M 100 20 Q 80 10 60 15 Q 40 20 30 40"
+                  stroke="var(--cyan)"
+                  strokeWidth="2.5"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Arrow head */}
+                <path
+                  d="M 30 40 L 25 32 L 28 42 Z"
+                  fill="var(--cyan)"
+                />
+                {/* Handwritten text: "Tonton yuk!" */}
+                <text
+                  x="45"
+                  y="62"
+                  fontSize="16"
+                  fontFamily={caveat.style.fontFamily}
+                  fill="var(--cyan)"
+                  textAnchor="middle"
+                  opacity="0.9"
+                >
+                  Tonton yuk!
+                </text>
+              </svg>
+            </div>
+
             <p className="video-education-lead">
               Konten seru, BTS, dan momen lucu yang bikin hari kamu lebih cerah.
             </p>
-          </div>
+          </Reveal>
         </div>
 
-        <VideoArcCarousel videos={VIDEOS} onPlayVideo={openModal} />
+        <div className={`video-education-carousel-wrapper ${carouselReady ? "video-education-carousel-wrapper--ready" : ""}`}>
+          <VideoArcCarousel 
+            videos={VIDEOS} 
+            onPlayVideo={openModal}
+            onActiveIndexChange={setCurrentVideoIndex}
+            onReady={setCarouselReady}
+            activeIndexRequest={navRequest}
+          />
+        </div>
+
+        {/* Pagination dots */}
+        <div className="video-education-pagination">
+          {VIDEOS.map((_, index) => (
+            <button
+              key={`dot-${index}`}
+              className={`video-education-dot ${
+                index === currentVideoIndex ? "video-education-dot--active" : ""
+              }`}
+              onClick={() => {
+                setCurrentVideoIndex(index);
+                setNavRequest((prev) => ({ index, seq: (prev?.seq ?? 0) + 1 }));
+              }}
+              aria-label={`Video ${index + 1}`}
+              aria-current={index === currentVideoIndex ? "true" : "false"}
+              type="button"
+            />
+          ))}
+        </div>
       </section>
 
       {isModalOpen && activeVideo && (
@@ -140,6 +239,31 @@ function VideoModal({
   modalRef,
   closeButtonRef,
 }: VideoModalProps) {
+  const dragStartYRef = useRef<number | null>(null);
+  const [dragY, setDragY] = useState(0);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    dragStartYRef.current = e.clientY;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartYRef.current === null) return;
+    const dy = e.clientY - dragStartYRef.current;
+    if (dy > 0) setDragY(dy);
+  };
+
+  const handlePointerEnd = () => {
+    if (dragStartYRef.current === null) return;
+    dragStartYRef.current = null;
+    if (dragY > 90) {
+      setDragY(0);
+      onClose();
+    } else {
+      setDragY(0);
+    }
+  };
+
   return (
     <div
       className="video-modal-overlay"
@@ -151,8 +275,14 @@ function VideoModal({
         style={{
           maxHeight: "calc(100vh - 48px)",
           width: "min(480px, calc((100vh - 48px) * 9 / 16))",
+          transform: dragY > 0 ? `translateY(${dragY}px)` : undefined,
+          transition: dragY > 0 ? "none" : "transform 200ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
         onClick={(e) => e.stopPropagation()}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
         ref={modalRef}
         role="dialog"
         aria-modal="true"

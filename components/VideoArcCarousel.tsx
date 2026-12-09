@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo, useLayoutEffect } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { Video } from "@/data/videos";
@@ -8,6 +8,9 @@ import { Video } from "@/data/videos";
 interface VideoArcCarouselProps {
   videos: Video[];
   onPlayVideo: (video: Video) => void;
+  onActiveIndexChange?: (index: number) => void;
+  onReady?: (isReady: boolean) => void;
+  activeIndexRequest?: { index: number; seq: number } | null;
 }
 
 type ViewportMode = "mobile" | "tablet" | "desktop";
@@ -79,6 +82,9 @@ function wrapOffset(value: number, totalWidth: number): number {
 export default function VideoArcCarousel({
   videos,
   onPlayVideo,
+  onActiveIndexChange,
+  onReady,
+  activeIndexRequest,
 }: VideoArcCarouselProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -88,6 +94,7 @@ export default function VideoArcCarousel({
 
   // Animation & smooth swipe state
   const offsetRef = useRef<number>(0);
+  const targetOffsetRef = useRef<number | null>(null);
   const velocityRef = useRef<number>(0);
   const rafRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
@@ -107,6 +114,8 @@ export default function VideoArcCarousel({
   const [viewportMode, setViewportMode] = useState<ViewportMode>("desktop");
   const [centerIndex, setCenterIndex] = useState<number>(0);
   const [mounted, setMounted] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  const prevCenterIndexRef = useRef<number>(0);
 
   // TODO: Ganti duplikasi ini dengan minimal 7 video asli ketika konten video sudah tersedia
   const baseVideos = useMemo(() => {
@@ -189,7 +198,7 @@ export default function VideoArcCarousel({
     velocityRef.current = 0;
   }, [mounted, viewportMode]);
 
-  // Apply 3D arc transforms directly to card DOM nodes without reading layout
+  // Define applyArcTransforms before useLayoutEffect
   const applyArcTransforms = useCallback(() => {
     const containerWidth =
       containerWidthRef.current || containerRef.current?.clientWidth || 0;
@@ -251,8 +260,69 @@ export default function VideoArcCarousel({
       }
     }
 
-    setCenterIndex((prev) => (prev !== closestIdx ? closestIdx : prev));
+    setCenterIndex((prev) => {
+      if (prev !== closestIdx) {
+        return closestIdx;
+      }
+      return prev;
+    });
   }, [baseVideos.length, cardSpacing, metrics, totalWidth, prefersReducedMotion]);
+
+  // Initialize transforms immediately on mount BEFORE paint (useLayoutEffect runs before browser paints)
+  useLayoutEffect(() => {
+    if (containerRef.current) {
+      containerWidthRef.current = containerRef.current.clientWidth;
+    }
+    applyArcTransforms();
+    setIsReady(true);
+    onReady?.(true);
+  }, [applyArcTransforms, onReady]);
+
+  // Notify parent when centerIndex changes (after render completes)
+  useEffect(() => {
+    if (centerIndex !== prevCenterIndexRef.current && onActiveIndexChange) {
+      prevCenterIndexRef.current = centerIndex;
+      const actualVideoIndex = centerIndex % videos.length;
+      onActiveIndexChange(actualVideoIndex);
+    }
+  }, [centerIndex, videos.length, onActiveIndexChange]);
+
+  const scrollToCardIndex = useCallback(
+    (rawTargetIdx: number) => {
+      if (totalWidth <= 0 || baseVideos.length === 0) return;
+      if (prefersReducedMotion) {
+        const el = cardRefs.current[rawTargetIdx];
+        el?.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+        return;
+      }
+      const targetPos = wrapOffset(rawTargetIdx * cardSpacing, totalWidth);
+      const currentWrapped = wrapOffset(offsetRef.current, totalWidth);
+      let delta = targetPos - currentWrapped;
+      if (delta > totalWidth / 2) delta -= totalWidth;
+      if (delta < -totalWidth / 2) delta += totalWidth;
+      velocityRef.current = 0;
+      targetOffsetRef.current = offsetRef.current + delta;
+    },
+    [baseVideos.length, cardSpacing, prefersReducedMotion, totalWidth]
+  );
+
+  // Sync when parent clicks pagination dot
+  useEffect(() => {
+    if (!activeIndexRequest || videos.length === 0 || baseVideos.length === 0) return;
+    const targetMod = ((activeIndexRequest.index % videos.length) + videos.length) % videos.length;
+    let bestIdx = targetMod;
+    let bestDist = Infinity;
+    for (let i = 0; i < baseVideos.length; i++) {
+      if (i % videos.length !== targetMod) continue;
+      let d = wrapOffset(i * cardSpacing - offsetRef.current, totalWidth);
+      if (d >= totalWidth / 2) d -= totalWidth;
+      if (Math.abs(d) < bestDist) {
+        bestDist = Math.abs(d);
+        bestIdx = i;
+      }
+    }
+    scrollToCardIndex(bestIdx);
+  }, [activeIndexRequest, videos.length, baseVideos.length, cardSpacing, totalWidth, scrollToCardIndex]);
 
   // RequestAnimationFrame loop: runs only while visible in viewport
   useEffect(() => {
@@ -276,7 +346,15 @@ export default function VideoArcCarousel({
       lastTimeRef.current = timestamp;
 
       if (!isDraggingRef.current && totalWidth > 0) {
-        if (Math.abs(velocityRef.current) > 4) {
+        if (targetOffsetRef.current !== null) {
+          const diff = targetOffsetRef.current - offsetRef.current;
+          if (Math.abs(diff) < 0.8) {
+            offsetRef.current = wrapOffset(targetOffsetRef.current, totalWidth);
+            targetOffsetRef.current = null;
+          } else {
+            offsetRef.current += diff * Math.min(1, dt * 10);
+          }
+        } else if (Math.abs(velocityRef.current) > 4) {
           offsetRef.current = wrapOffset(
             offsetRef.current + velocityRef.current * dt,
             totalWidth
@@ -327,6 +405,7 @@ export default function VideoArcCarousel({
     dragLastXRef.current = e.clientX;
     dragLastTimeRef.current = performance.now();
     velocityRef.current = 0;
+    targetOffsetRef.current = null;
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -396,7 +475,7 @@ export default function VideoArcCarousel({
   return (
     <div
       ref={rootRef}
-      className="arc-carousel-root"
+      className={`arc-carousel-root${isReady ? " arc-carousel--ready" : ""}`}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
@@ -479,286 +558,6 @@ export default function VideoArcCarousel({
           })}
         </div>
       </div>
-
-      <style jsx>{`
-        .arc-carousel-root {
-          position: relative;
-          width: 100%;
-          height: 480px;
-          display: flex;
-          align-items: center;
-          overflow: hidden;
-          user-select: none;
-        }
-
-        .arc-carousel-stage {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          overflow: hidden;
-          perspective: 1200px;
-          perspective-origin: 50% 50%;
-          touch-action: pan-y;
-          cursor: grab;
-        }
-
-        .arc-carousel-stage--dragging {
-          cursor: grabbing;
-        }
-
-        .arc-carousel-stage--reduced {
-          overflow-x: auto;
-          overflow-y: hidden;
-          perspective: none;
-          touch-action: auto;
-          cursor: auto;
-          scrollbar-width: none;
-          -ms-overflow-style: none;
-        }
-
-        .arc-carousel-stage--reduced::-webkit-scrollbar {
-          display: none;
-        }
-
-        .arc-carousel-track {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          pointer-events: none;
-        }
-
-        .arc-carousel-track--reduced {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-          padding: 0 24px;
-          width: max-content;
-          height: 100%;
-          pointer-events: auto;
-        }
-
-        .arc-card-slot {
-          position: absolute;
-          top: 50%;
-          left: 0;
-          margin-top: -180px;
-          pointer-events: auto;
-          will-change: transform, opacity;
-        }
-
-        .arc-card-slot--reduced {
-          position: relative;
-          top: auto;
-          left: auto;
-          margin-top: 0;
-          flex-shrink: 0;
-        }
-
-        .arc-card {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          border-radius: 24px;
-          overflow: hidden;
-          border: none;
-          padding: 0;
-          background: #0f172a;
-          cursor: inherit;
-          display: block;
-          box-shadow: 0 18px 40px -14px rgba(18, 38, 63, 0.28);
-          transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
-          will-change: transform;
-        }
-
-        @media (hover: hover) {
-          .arc-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 24px 48px -12px rgba(5, 99, 193, 0.32);
-          }
-
-          .arc-card:hover :global(.arc-card-img) {
-            transform: scale(1.05);
-          }
-
-          .arc-card:hover .arc-card-play {
-            opacity: 1;
-          }
-
-          .arc-card:hover .arc-card-play-btn {
-            transform: scale(1.08);
-          }
-
-          .arc-card:hover .arc-card-pill {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .arc-card:focus-visible {
-          outline: 2px solid #0563c1;
-          outline-offset: 3px;
-        }
-
-        .arc-card-media {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          overflow: hidden;
-        }
-
-        .arc-card :global(.arc-card-img) {
-          object-fit: cover;
-          transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .arc-card-vignette {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(
-            to top,
-            rgba(10, 22, 40, 0.55) 0%,
-            rgba(10, 22, 40, 0.08) 45%,
-            transparent 100%
-          );
-          pointer-events: none;
-        }
-
-        .arc-card-play {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          opacity: 0;
-          transition: opacity 250ms ease;
-          pointer-events: none;
-        }
-
-        .arc-card--center .arc-card-play {
-          opacity: 1;
-        }
-
-        .arc-card-play-btn {
-          width: 48px;
-          height: 48px;
-          border-radius: 50%;
-          background: rgba(255, 255, 255, 0.24);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.38);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-          transition: transform 250ms ease;
-        }
-
-        .arc-card-pill {
-          position: absolute;
-          left: 12px;
-          right: 12px;
-          bottom: 12px;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          padding: 7px 10px;
-          border-radius: 9999px;
-          background: rgba(15, 23, 42, 0.74);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.16);
-          color: #ffffff;
-          opacity: 0;
-          transform: translateY(6px);
-          transition: opacity 240ms ease, transform 240ms ease;
-          pointer-events: none;
-        }
-
-        .arc-card--center .arc-card-pill {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        .arc-card-pill-badge {
-          flex-shrink: 0;
-          font-size: 10px;
-          font-weight: 700;
-          padding: 2px 7px;
-          border-radius: 9999px;
-          background: #00b4d8;
-          color: #ffffff;
-          letter-spacing: 0.02em;
-        }
-
-        .arc-card-pill-title {
-          flex: 1;
-          min-width: 0;
-          font-size: 11px;
-          font-weight: 600;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          text-align: left;
-        }
-
-        .arc-card-pill-duration {
-          flex-shrink: 0;
-          font-size: 10px;
-          font-weight: 600;
-          color: rgba(255, 255, 255, 0.85);
-        }
-
-        @media (max-width: 1023px) {
-          .arc-carousel-root {
-            height: 420px;
-          }
-
-          .arc-card-slot {
-            margin-top: -150px;
-          }
-        }
-
-        @media (max-width: 639px) {
-          .arc-carousel-root {
-            height: 360px;
-          }
-
-          .arc-card-slot {
-            margin-top: -126px;
-          }
-
-          .arc-card {
-            box-shadow: 0 10px 22px -10px rgba(18, 38, 63, 0.24);
-          }
-
-          .arc-card-play-btn,
-          .arc-card-pill {
-            backdrop-filter: none;
-          }
-
-          .arc-card-play-btn {
-            background: rgba(15, 23, 42, 0.55);
-          }
-
-          .arc-card-pill {
-            background: rgba(15, 23, 42, 0.86);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .arc-card,
-          .arc-card :global(.arc-card-img),
-          .arc-card-play,
-          .arc-card-play-btn,
-          .arc-card-pill {
-            transition: none;
-          }
-
-          .arc-card-pill {
-            opacity: 1;
-            transform: none;
-          }
-        }
-      `}</style>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, ReactNode } from "react";
+import { useEffect, useRef, ReactNode, CSSProperties } from "react";
 
 interface RevealProps {
   children: ReactNode;
@@ -15,7 +15,7 @@ interface RevealProps {
 export default function Reveal({
   children,
   delay = 0,
-  y = 24,
+  y = 14,
   as: Tag = "div",
   className = "",
   threshold = 0.15,
@@ -38,12 +38,12 @@ export default function Reveal({
 
     // Check for mobile to use smaller y value
     const isMobile = window.innerWidth < 768;
-    const translateY = isMobile ? 16 : y;
+    const translateY = isMobile ? Math.min(10, y) : y;
 
-    // Set initial state
-    element.style.opacity = "0";
+    // Set transition only (opacity/transform already set via CSS data-reveal)
+    element.style.transition = `opacity 450ms cubic-bezier(0.22, 1, 0.36, 1), transform 450ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    // Update transform value to match current viewport
     element.style.transform = `translateY(${translateY}px)`;
-    element.style.transition = `opacity ${isMobile ? 500 : 600}ms cubic-bezier(0.22, 1, 0.36, 1), transform ${isMobile ? 500 : 600}ms cubic-bezier(0.22, 1, 0.36, 1)`;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -59,7 +59,7 @@ export default function Reveal({
               // Remove will-change after animation
               setTimeout(() => {
                 element.style.willChange = "auto";
-              }, isMobile ? 500 : 600);
+              }, 460);
             }, delay);
 
             observer.unobserve(element);
@@ -76,29 +76,35 @@ export default function Reveal({
     };
   }, [delay, y, threshold, rootMargin]);
 
+  const revealStyle: CSSProperties = {
+    opacity: 0,
+    transform: `translateY(${y}px)`,
+    willChange: 'transform',
+  };
+
   if (Tag === "div") {
-    return <div ref={ref as any} className={className} data-reveal>{children}</div>;
+    return <div ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</div>;
   }
   if (Tag === "section") {
-    return <section ref={ref as any} className={className} data-reveal>{children}</section>;
+    return <section ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</section>;
   }
   if (Tag === "article") {
-    return <article ref={ref as any} className={className} data-reveal>{children}</article>;
+    return <article ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</article>;
   }
   if (Tag === "h2") {
-    return <h2 ref={ref as any} className={className} data-reveal>{children}</h2>;
+    return <h2 ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</h2>;
   }
   if (Tag === "h3") {
-    return <h3 ref={ref as any} className={className} data-reveal>{children}</h3>;
+    return <h3 ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</h3>;
   }
   if (Tag === "p") {
-    return <p ref={ref as any} className={className} data-reveal>{children}</p>;
+    return <p ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</p>;
   }
   if (Tag === "span") {
-    return <span ref={ref as any} className={className} data-reveal>{children}</span>;
+    return <span ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</span>;
   }
   if (Tag === "li") {
-    return <li ref={ref as any} className={className} data-reveal>{children}</li>;
+    return <li ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</li>;
   }
-  return <div ref={ref as any} className={className} data-reveal>{children}</div>;
+  return <div ref={ref as any} className={className} data-reveal style={revealStyle} suppressHydrationWarning>{children}</div>;
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
   "Halo, saya ingin memesan N3 BAC Antiseptik Pembersih Luka. Bisa dibantu terkait keterangan harga dan ketersediaan stok nya?"
@@ -8,17 +9,32 @@ const WHATSAPP_MESSAGE = encodeURIComponent(
 const WHATSAPP_URL = `https://wa.me/6282324764733?text=${WHATSAPP_MESSAGE}`;
 
 export default function Hero() {
-  const btnRef = useRef<HTMLAnchorElement>(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      setImageLoaded(true);
+    }
+  }, []);
 
   return (
     <section className="hero" id="home">
       <div className="hero-bg">
-        <img
-          src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796436892/Antiseptik_N3_BAC_di_Ruang_Klinis_wasetx.png"
-          alt=""
-          className="hero-bg-img"
-          aria-hidden="true"
-        />
+        {/* Image wrapper dengan sizing pasti */}
+        <div className="hero-bg-container">
+          <Image
+            ref={imgRef}
+            src="https://res.cloudinary.com/yy5fen2q/image/upload/v1796436892/Antiseptik_N3_BAC_di_Ruang_Klinis_wasetx.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className={`hero-bg-img${imageLoaded ? " hero-bg-img--loaded" : ""}`}
+            aria-hidden="true"
+            onLoad={() => setImageLoaded(true)}
+          />
+        </div>
         <div className="hero-overlay" aria-hidden="true" />
       </div>
       <div className="hero-inner">
@@ -37,7 +53,6 @@ export default function Hero() {
           </p>
           <div className="hero-actions hero-animate-3">
             <a
-              ref={btnRef}
               href={WHATSAPP_URL}
               className="btn-hero btn-hero-primary animate-pulse-glow"
               target="_blank"

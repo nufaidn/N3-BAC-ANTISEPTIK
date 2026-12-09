@@ -296,11 +296,20 @@ button {
     height: 72px;
     background: #FFFFFF;
     border-bottom: 1px solid #E3EEF5;
-    transition: box-shadow 200ms cubic-bezier(0.23,1,0.32,1);
+    transition: box-shadow 200ms cubic-bezier(0.23,1,0.32,1), background-color 220ms cubic-bezier(0.22,1,0.36,1);
 }
 
 .navbar.scrolled {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 4px 16px rgba(3,74,148,0.08);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+    .navbar.scrolled {
+        background: #FFFFFF;
+    }
 }
 
 .navbar-inner {
@@ -332,6 +341,7 @@ button {
 }
 
 .nav-links {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 36px;
@@ -351,9 +361,8 @@ button {
     display: flex;
     align-items: center;
     text-decoration: none;
-    transition: color 200ms cubic-bezier(0.23,1,0.32,1), border-color 200ms cubic-bezier(0.23,1,0.32,1);
-    border-bottom: 2px solid transparent;
-    margin-bottom: -6px;
+    transition: color 200ms cubic-bezier(0.23,1,0.32,1);
+    margin-bottom: -4px;
 }
 
 .nav-links a:hover {
@@ -362,7 +371,17 @@ button {
 
 .nav-links a.active {
     color: #0563C1;
-    border-bottom-color: #0563C1;
+}
+
+.nav-active-indicator {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: #0563C1;
+    pointer-events: none;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), width 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
 }
 
 .nav-cta {
@@ -688,19 +707,6 @@ button {
 }
 
 /* ============================================================
-   HERO
-   ============================================================ */
-.hero {
-    min-height: 100vh;
-    min-height: 100svh;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    scroll-margin-top: 72px;
-}
-
-/* ============================================================
    STICKY WHATSAPP BUTTON (MOBILE)
    ============================================================ */
 .sticky-whatsapp {
@@ -751,18 +757,34 @@ button {
     overflow: hidden;
     display: flex;
     align-items: center;
+    scroll-margin-top: 72px;
 }
 
 .hero-bg {
     position: absolute;
     inset: 0;
     z-index: 0;
+    background: linear-gradient(135deg, #f4f9fc 0%, #e1f3fa 55%, #ccebf7 100%);
+}
+
+.hero-bg-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 .hero-bg-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center right;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+}
+
+.hero-bg-img--loaded {
     opacity: 1;
 }
 
@@ -859,7 +881,7 @@ button {
     font-weight: 700;
     font-size: 16px;
     text-decoration: none;
-    transition: transform 160-200ms cubic-bezier(0.23,1,0.32,1), background-color 160-200ms cubic-bezier(0.23,1,0.32,1), box-shadow 160-200ms cubic-bezier(0.23,1,0.32,1);
+    transition: transform 180ms cubic-bezier(0.22,1,0.36,1), background-color 180ms cubic-bezier(0.22,1,0.36,1), box-shadow 180ms cubic-bezier(0.22,1,0.36,1);
     white-space: nowrap;
 }
 
@@ -965,10 +987,6 @@ button {
 
 .hero-animate-4 {
     animation-delay: 320ms;
-}
-
-.hero-bg-img {
-    animation: heroFadeIn 800ms ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1502,7 +1520,7 @@ button {
 }
 
 .challenge-card:hover {
-    transform: translateY(-6px) scale(1.02) rotateX(2deg) rotateY(-2deg);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-md);
     border-color: rgba(0, 180, 216, .25);
 }
@@ -1929,7 +1947,7 @@ button {
 
 .advantage-card:hover {
     border-color: #A9D3F2;
-    transform: translateY(-2px);
+    transform: translateY(-4px);
 }
 
 .advantage-icon {
@@ -2189,7 +2207,7 @@ button {
 }
 
 .wound-card:hover {
-    transform: translateY(-12px) scale(1.04);
+    transform: translateY(-6px) scale(1.015);
     box-shadow: 0 20px 48px rgba(5, 99, 193, 0.25), 0 0 0 2px rgba(0, 180, 216, 0.4);
 }
 
@@ -3204,8 +3222,8 @@ button {
 
 [data-aos] {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .7s cubic-bezier(0.23, 1, 0.32, 1), transform .7s cubic-bezier(0.23, 1, 0.32, 1);
+    transform: translateY(14px);
+    transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1), transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-aos].aos-visible {
@@ -3214,7 +3232,7 @@ button {
 }
 
 [data-aos="fade-right"] {
-    transform: translateX(-28px);
+    transform: translateX(-14px);
 }
 
 [data-aos="fade-right"].aos-visible {
@@ -3222,7 +3240,7 @@ button {
 }
 
 [data-aos="fade-left"] {
-    transform: translateX(28px);
+    transform: translateX(14px);
 }
 
 [data-aos="fade-left"].aos-visible {
@@ -3599,7 +3617,16 @@ button {
     position: relative;
     overflow: hidden;
     cursor: grab;
+    touch-action: pan-y;
     /* Fade edges */
+}
+
+.testi-carousel-wrapper--dragging {
+    cursor: grabbing;
+}
+
+.testi-carousel-wrapper--dragging .testi-card:hover {
+    transform: none;
 }
 
 @media (max-width: 1023px) {
@@ -3648,37 +3675,26 @@ button {
     cursor: grabbing;
 }
 
-/* The scrolling track */
+/* The scrolling track (driven by rAF on desktop for swipe + inertia) */
 .testi-track {
     display: flex;
     gap: 24px;
     padding: 16px 40px 24px;
-    /* The auto-scroll animation (right to left = negative translateX) */
-    animation: testiScroll 32s linear infinite;
     width: max-content;
     user-select: none;
     -webkit-user-select: none;
+    will-change: transform;
 }
 
 @media (max-width: 1023px) {
     .testi-track {
-        animation: none;
         padding: 16px 20px 24px;
         gap: 16px;
-    }
-}
-
-.testi-track.paused {
-    animation-play-state: paused;
-}
-
-@keyframes testiScroll {
-    0% {
-        transform: translateX(0);
+        will-change: auto;
     }
 
-    100% {
-        transform: translateX(-50%);
+    .testi-card--clone {
+        display: none;
     }
 }
 
@@ -4106,6 +4122,424 @@ button {
     }
 }
 
+/* ============================================================
+   E-BOOK EDUKASI PHMB SECTION
+   ============================================================ */
+
+.ebook-section {
+    position: relative;
+    min-height: 360vh;
+    background: linear-gradient(180deg, #F4F9FC 0%, #E8F4FC 50%, #F4F9FC 100%);
+    scroll-margin-top: 72px;
+}
+
+.ebook-sticky {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    height: calc(100svh - 72px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.ebook-stage {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.ebook-book {
+    position: relative;
+    width: min(460px, 92vw);
+    height: min(620px, calc(100vh - 160px));
+    height: min(620px, calc(100svh - 160px));
+    perspective: 1800px;
+    transform-style: preserve-3d;
+}
+
+.ebook-spine {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: -10px;
+    width: 14px;
+    border-radius: 8px 0 0 8px;
+    background: linear-gradient(90deg, #023368 0%, #0563C1 100%);
+    box-shadow: -4px 8px 18px rgba(3, 74, 148, 0.25);
+    z-index: 1;
+}
+
+.ebook-page-edges {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    right: -8px;
+    width: 12px;
+    border-radius: 0 10px 10px 0;
+    background: repeating-linear-gradient(
+        to right,
+        #F8FAFC 0px,
+        #F8FAFC 2px,
+        #DCEBF7 2px,
+        #DCEBF7 4px
+    );
+    border: 1px solid rgba(5, 99, 193, 0.14);
+    z-index: 1;
+}
+
+.ebook-cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #034A94 0%, #0563C1 55%, #00B4D8 100%);
+    color: #FFFFFF;
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    box-shadow: 0 24px 60px rgba(3, 74, 148, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 5;
+    will-change: transform, opacity;
+}
+
+.ebook-cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.ebook-cover-title {
+    font-size: clamp(30px, 4.5vw, 52px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 560px;
+}
+
+.ebook-cover-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+    margin: 0;
+}
+
+.ebook-cover-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ebook-cover-brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    opacity: 0.9;
+}
+
+.ebook-cover-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    opacity: 0.92;
+}
+
+.ebook-pages {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
+.ebook-page {
+    position: absolute;
+    inset: 0;
+    padding: 28px 26px;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 1px solid rgba(5, 99, 193, 0.14);
+    box-shadow: 0 20px 50px rgba(3, 74, 148, 0.14);
+    transform-origin: left center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+}
+
+.ebook-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, rgba(3, 74, 148, var(--sheet-shadow, 0)) 0%, transparent 45%);
+    pointer-events: none;
+}
+
+.ebook-page--sheet-1 {
+    z-index: 4;
+}
+
+.ebook-page--sheet-2 {
+    z-index: 3;
+}
+
+.ebook-page--sheet-3 {
+    z-index: 2;
+}
+
+.ebook-page-header {
+    margin-bottom: 24px;
+}
+
+.ebook-page-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    background: #E8F4FC;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.ebook-page-title {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    color: var(--dark);
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.ebook-page-lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dark-2);
+    margin: 0;
+    max-width: 720px;
+}
+
+.ebook-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ebook-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--dark);
+    background: #F4F9FC;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(5, 99, 193, 0.08);
+}
+
+.ebook-check-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+.ebook-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.ebook-mini-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #F4F9FD;
+    border: 1px solid #DCEBF7;
+}
+
+.ebook-mini-card--warn {
+    background: #FFF9F6;
+    border-color: rgba(240, 90, 40, 0.2);
+}
+
+.ebook-mini-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #E8F4FC;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ebook-mini-icon--warn {
+    background: rgba(240, 90, 40, 0.12);
+    color: var(--orange);
+}
+
+.ebook-mini-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+}
+
+.ebook-mini-card p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--dark-2);
+    margin: 0;
+}
+
+.ebook-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ebook-tab {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid rgba(5, 99, 193, 0.18);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--dark-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms ease;
+}
+
+.ebook-tab:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.ebook-tab:active {
+    transform: scale(0.96);
+}
+
+.ebook-tab--active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+    .ebook-sticky {
+        padding: 12px 14px;
+    }
+
+    .ebook-book {
+        height: min(520px, calc(100vh - 165px));
+        height: min(520px, calc(100svh - 165px));
+    }
+
+    .ebook-spine,
+    .ebook-page-edges {
+        display: none;
+    }
+
+    .ebook-cover {
+        padding: 28px 22px;
+    }
+
+    .ebook-page {
+        padding: 22px 18px;
+    }
+
+    .ebook-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ebook-tab {
+        font-size: 11.5px;
+        padding: 6px 11px;
+    }
+}
+
+.ebook-section--reduced {
+    min-height: auto;
+    padding: 48px 20px;
+}
+
+.ebook-section--reduced .ebook-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 0;
+}
+
+.ebook-section--reduced .ebook-book {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.ebook-section--reduced .ebook-spine,
+.ebook-section--reduced .ebook-page-edges {
+    display: none;
+}
+
+.ebook-section--reduced .ebook-cover,
+.ebook-section--reduced .ebook-pages,
+.ebook-section--reduced .ebook-page {
+    position: relative;
+    inset: auto;
+    height: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
 /* ---- Aksesibilitas: reduce motion ---- */
 /* ============================================================
    MENGENAL PHMB SECTION
@@ -4325,342 +4759,668 @@ button {
    
    ============================================================ */
 
-/* Section Container */
+/* ============================================================
+   VIDEO EDUCATION & 3D ARC CAROUSEL
+   ============================================================ */
+
 .video-education {
-    background: #F7FBFE;
-    padding: 64px 0;
+    position: relative;
+    width: 100%;
+    background: linear-gradient(
+        135deg,
+        rgb(240, 249, 252) 0%,
+        rgb(255, 255, 255) 50%,
+        rgb(232, 247, 252) 100%
+    );
+    padding: 60px 20px;
     scroll-margin-top: 72px;
     overflow: hidden;
 }
 
-/* Section Header Wrapper */
-.video-education-header-wrapper {
-    padding: 0 24px 48px 24px;
+@media (max-width: 1023px) {
+    .video-education {
+        padding: 48px 16px;
+    }
 }
 
-/* Section Header */
-.video-education-header {
-    text-align: center;
-    max-width: 1200px;
+@media (max-width: 639px) {
+    .video-education {
+        padding: 40px 16px;
+    }
+}
+
+.video-education-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
     margin: 0 auto;
+    z-index: 1;
+}
+
+.video-education-bg-blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.video-education-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.15;
+}
+
+.video-education-blob-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--cyan);
+    top: -100px;
+    right: 10%;
+    animation: float1 8s ease-in-out infinite;
+}
+
+.video-education-blob-2 {
+    width: 250px;
+    height: 250px;
+    background: var(--blue);
+    bottom: -50px;
+    left: 5%;
+    animation: float2 10s ease-in-out infinite;
+}
+
+.video-education-blob-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--orange);
+    top: 20%;
+    right: -100px;
+    animation: float3 12s ease-in-out infinite;
+    opacity: 0.08;
+}
+
+@keyframes float1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -30px); }
+}
+
+@keyframes float2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-15px, 25px); }
+}
+
+@keyframes float3 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-25px, -15px); }
+}
+
+.video-education-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 48px;
+    z-index: 2;
+}
+
+@media (max-width: 1023px) {
+    .video-education-header {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 639px) {
+    .video-education-header {
+        margin-bottom: 32px;
+    }
+}
+
+.video-education-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    margin-bottom: 16px;
+}
+
+.video-education-badge-icon {
+    font-size: 16px;
+}
+
+.video-education-badge-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a2b3c;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 639px) {
+    .video-education-badge {
+        padding: 6px 12px;
+        margin-bottom: 12px;
+    }
+
+    .video-education-badge-text {
+        font-size: 11px;
+    }
 }
 
 .video-education-title {
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #12263F;
-    margin: 0 0 16px 0;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: #1a2b3c;
     line-height: 1.2;
+    margin: 0 0 20px 0;
+    letter-spacing: -0.01em;
+}
+
+.video-education-title-accent {
+    color: var(--blue);
+    position: relative;
+    display: inline-block;
+}
+
+.video-education-annotation {
+    position: absolute;
+    top: -60px;
+    right: 10%;
+    width: 120px;
+    height: 80px;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.video-education-annotation-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(5, 99, 193, 0.1));
+}
+
+@media (max-width: 1023px) {
+    .video-education-annotation {
+        top: -50px;
+        right: 5%;
+        width: 100px;
+        height: 70px;
+    }
+
+    .video-education-annotation-svg text {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 639px) {
+    .video-education-annotation {
+        display: none;
+    }
 }
 
 .video-education-lead {
     font-size: 16px;
-    color: #4A5B70;
-    max-width: 520px;
-    margin: 0 auto;
-    text-wrap: balance;
+    color: #34495e;
     line-height: 1.6;
+    margin: 0 auto;
+    max-width: 600px;
 }
 
-/* ============================================================
-   3D ARC CAROUSEL LAYOUT
-   ============================================================ */
+@media (max-width: 639px) {
+    .video-education-lead {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
 
-.video-carousel-wrapper {
+.video-education-carousel-wrapper {
+    position: relative;
+    min-height: 480px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 400ms ease-out, visibility 400ms ease-out;
+    z-index: 2;
+}
+
+.video-education-carousel-wrapper--ready {
+    opacity: 1;
+    visibility: visible;
+}
+
+.arc-carousel-root {
     position: relative;
     width: 100%;
     height: 480px;
     display: flex;
     align-items: center;
+    overflow: hidden;
+    user-select: none;
 }
 
-.video-carousel-container {
+.arc-carousel-stage {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    overflow-x: auto;
-    scroll-behavior: smooth;
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+    touch-action: pan-y;
+    cursor: grab;
 }
 
-/* Hide scrollbar but keep functionality */
-.video-carousel-container::-webkit-scrollbar {
+.arc-carousel-stage--dragging {
+    cursor: grabbing;
+}
+
+.arc-carousel-stage--reduced {
+    overflow-x: auto;
+    overflow-y: hidden;
+    perspective: none;
+    touch-action: auto;
+    cursor: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.arc-carousel-stage--reduced::-webkit-scrollbar {
     display: none;
 }
-.video-carousel-container {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
 
-.video-carousel-track {
-    display: flex;
-    gap: 20px;
-    padding: 0 24px;
-    height: 100%;
-    align-items: center;
-    min-width: min-content;
-}
-
-.video-carousel-card-wrapper {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 1200px;
-}
-
-/* ============================================================
-   CAROUSEL CARD
-   ============================================================ */
-
-.video-carousel-card {
-    position: relative;
-    width: 240px;
-    height: 360px;
-    background: #FFFFFF;
-    border-radius: 24px;
-    overflow: hidden;
-    cursor: pointer;
-    border: none;
-    padding: 0;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    transition: none;
-    will-change: transform;
-}
-
-.video-carousel-card:focus-visible {
-    outline: 2px solid #0A5CC4;
-    outline-offset: 2px;
-}
-
-.video-carousel-card-image {
+.arc-carousel-track {
     position: relative;
     width: 100%;
     height: 100%;
-    background: #EEEEEE;
-    overflow: hidden;
+    pointer-events: none;
 }
 
-.video-carousel-card-img {
-    object-fit: cover;
-    transition: transform 500ms ease;
-}
-
-.video-carousel-card:hover .video-carousel-card-img {
-    transform: scale(1.05);
-}
-
-/* Play button on active cards */
-.video-carousel-card-play {
-    position: absolute;
-    inset: 0;
+.arc-carousel-track--reduced {
     display: flex;
     align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    transition: opacity 300ms ease-out;
+    gap: 20px;
+    padding: 0 24px;
+    width: max-content;
+    height: 100%;
+    pointer-events: auto;
 }
 
-.video-carousel-card:hover .video-carousel-card-play {
-    opacity: 1;
-}
-
-.video-carousel-card-play-button {
-    width: 48px;
-    height: 48px;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(12px);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    transition: transform 300ms ease-out;
-}
-
-.video-carousel-card:hover .video-carousel-card-play-button {
-    transform: scale(1.1);
-}
-
-/* Card info section */
-.video-carousel-card-info {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 20px 16px 16px 16px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.video-carousel-card-badges {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.video-carousel-card-category {
-    display: inline-flex;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(8px);
-    color: #0A5CC4;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 12px;
-    white-space: nowrap;
-}
-
-.video-carousel-card-duration {
-    display: inline-flex;
-    background: rgba(26, 43, 60, 0.85);
-    backdrop-filter: blur(8px);
-    color: #FFFFFF;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 12px;
-    white-space: nowrap;
-}
-
-.video-carousel-card-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #FFFFFF;
-    margin: 0;
-    line-height: 1.3;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* ============================================================
-   CAROUSEL CONTROLS
-   ============================================================ */
-
-.video-carousel-controls {
+.arc-card-slot {
     position: absolute;
     top: 50%;
     left: 0;
-    right: 0;
-    transform: translateY(-50%);
-    display: flex;
-    justify-content: space-between;
-    padding: 0 16px;
-    pointer-events: none;
-    z-index: 10;
+    margin-top: -180px;
+    pointer-events: auto;
+    will-change: transform, opacity;
+    width: 240px;
+    height: 360px;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 400ms ease-out;
 }
 
-.video-carousel-button {
-    pointer-events: all;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: rgba(255, 255, 255, 0.9);
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 200ms ease;
-    color: #12263F;
+.arc-carousel-root.arc-carousel--ready .arc-card-slot {
+    opacity: 1;
+}
+
+.arc-card-slot--reduced {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-top: 0;
     flex-shrink: 0;
 }
 
-.video-carousel-button:hover {
-    background: #FFFFFF;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    transform: scale(1.05);
+.arc-card {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.95);
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    background: linear-gradient(135deg, #0b2545 0%, #0563c1 100%);
+    cursor: inherit;
+    display: block;
+    box-shadow: 0 20px 50px -15px rgba(5, 99, 193, 0.4),
+        0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
 }
 
-.video-carousel-button:focus-visible {
-    outline: 2px solid #0A5CC4;
+@media (hover: hover) {
+    .arc-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 28px 60px -12px rgba(5, 99, 193, 0.5),
+            0 2px 4px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .arc-card:hover .arc-card-img {
+        transform: scale(1.04);
+    }
+
+    .arc-card:hover .arc-card-play {
+        opacity: 1;
+    }
+
+    .arc-card:hover .arc-card-play-btn {
+        transform: scale(1.12);
+    }
+
+    .arc-card:hover .arc-card-pill {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.arc-card:focus-visible {
+    outline: 2px solid #0563c1;
+    outline-offset: 3px;
+}
+
+.arc-card-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.arc-card-img {
+    object-fit: cover;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arc-card-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(10, 22, 40, 0.55) 0%,
+        rgba(10, 22, 40, 0.08) 45%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+.arc-card-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+}
+
+.arc-card--center .arc-card-play {
+    opacity: 1;
+}
+
+.arc-card-play-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: transform 250ms ease;
+}
+
+.arc-card-pill {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.74);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 240ms ease, transform 240ms ease;
+    pointer-events: none;
+}
+
+.arc-card--center .arc-card-pill {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.arc-card-pill-badge {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 9999px;
+    background: var(--cyan);
+    color: #ffffff;
+    letter-spacing: 0.02em;
+}
+
+.arc-card-pill-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.arc-card-pill-duration {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 1023px) {
+    .video-education-carousel-wrapper,
+    .arc-carousel-root {
+        min-height: 420px;
+        height: 420px;
+    }
+
+    .arc-card-slot {
+        margin-top: -150px;
+        width: 200px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 639px) {
+    .video-education-carousel-wrapper,
+    .arc-carousel-root {
+        min-height: 360px;
+        height: 360px;
+    }
+
+    .arc-card-slot {
+        margin-top: -126px;
+        width: 168px;
+        height: 252px;
+    }
+
+    .arc-card {
+        box-shadow: 0 10px 22px -10px rgba(18, 38, 63, 0.24);
+    }
+
+    .arc-card-play-btn,
+    .arc-card-pill {
+        backdrop-filter: none;
+    }
+
+    .arc-card-play-btn {
+        background: rgba(15, 23, 42, 0.55);
+    }
+
+    .arc-card-pill {
+        background: rgba(15, 23, 42, 0.86);
+    }
+}
+
+.video-education-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+    margin-bottom: 32px;
+}
+
+@media (max-width: 1023px) {
+    .video-education-pagination {
+        margin-top: 32px;
+        margin-bottom: 28px;
+    }
+}
+
+@media (max-width: 639px) {
+    .video-education-pagination {
+        margin-top: 28px;
+        margin-bottom: 24px;
+        gap: 8px;
+    }
+}
+
+.video-education-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(5, 99, 193, 0.3);
+    cursor: pointer;
+    transition: width 300ms ease, background 300ms ease;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.video-education-dot:hover {
+    background: rgba(5, 99, 193, 0.5);
+}
+
+.video-education-dot:active {
+    transform: scale(0.94);
+}
+
+.video-education-dot--active {
+    width: 28px;
+    border-radius: 9999px;
+    background: var(--blue);
+}
+
+.video-education-dot:focus-visible {
+    outline: 2px solid var(--blue);
     outline-offset: 2px;
 }
 
-.video-carousel-button-prev,
-.video-carousel-button-next {
-    display: none;
-}
-
-/* ============================================================
-   VIDEO MODAL - ACCESSIBLE PLAYER
-   ============================================================ */
-
+/* Video Modal */
 .video-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(26, 43, 60, 0.6);
+    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1000;
-    padding: 24px;
+    animation: fadeIn 200ms ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .video-modal-content {
     position: relative;
-    width: 100%;
-    max-width: 480px;
-    background: #000;
-    border-radius: 16px;
+    background: #0f172a;
+    border-radius: 24px;
     overflow: hidden;
+    box-shadow: 0 20px 60px -15px rgba(5, 99, 193, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: slideUp 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Close button */
+@keyframes slideUp {
+    from {
+        transform: translateY(24px) scale(0.96);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
 .video-modal-close {
     position: absolute;
     top: 12px;
     right: 12px;
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     background: rgba(255, 255, 255, 0.95);
     border: none;
-    border-radius: 50%;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     z-index: 10;
-    transition: background 200ms ease;
-    padding: 0;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .video-modal-close:hover {
-    background: #FFFFFF;
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
 .video-modal-close:focus-visible {
-    outline: 2px solid #0A5CC4;
+    outline: 2px solid var(--blue);
     outline-offset: 2px;
 }
 
-/* Video player container */
 .video-modal-player {
     position: relative;
-    aspect-ratio: 9 / 16;
-    background: #000;
+    width: 100%;
+    padding-bottom: 177.78%;
 }
 
-/* Video elements */
 .video-iframe,
 .video-player {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     border: none;
 }
 
-/* ============================================================
-   ACCESSIBILITY UTILITIES
-   ============================================================ */
+@media (max-width: 639px) {
+    .video-modal-content {
+        border-radius: 16px;
+    }
+
+    .video-modal-close {
+        width: 32px;
+        height: 32px;
+    }
+}
 
 .sr-only {
     position: absolute;
@@ -4674,153 +5434,459 @@ button {
     border: 0;
 }
 
-/* ============================================================
-   RESPONSIVE DESIGN - TABLET (768px - 1023px)
-   ============================================================ */
-
-@media (max-width: 1023px) {
-    .video-education {
-        padding: 48px 0;
+@media (prefers-reduced-motion: reduce) {
+    .video-education-blob-1,
+    .video-education-blob-2,
+    .video-education-blob-3 {
+        animation: none;
     }
 
-    .video-education-header-wrapper {
-        padding: 0 20px 32px 20px;
+    .video-education-annotation-svg {
+        filter: none;
     }
 
-    .video-education-title {
-        font-size: 32px;
+    .video-education-carousel-wrapper,
+    .arc-card-slot {
+        opacity: 1;
+        visibility: visible;
     }
 
-    .video-education-lead {
-        font-size: 15px;
+    .arc-card,
+    .arc-card-img,
+    .arc-card-play,
+    .arc-card-play-btn,
+    .arc-card-pill,
+    .video-education-dot {
+        transition: none;
     }
 
-    .video-carousel-wrapper {
-        height: 420px;
+    .arc-card-pill {
+        opacity: 1;
+        transform: none;
     }
 
-    .video-carousel-track {
-        gap: 16px;
-        padding: 0 20px;
-    }
-
-    .video-carousel-card {
-        width: 200px;
-        height: 300px;
-    }
-
-    .video-carousel-button {
-        width: 40px;
-        height: 40px;
-    }
-
-    .video-carousel-button svg {
-        width: 20px;
-        height: 20px;
+    .video-modal-overlay,
+    .video-modal-content {
+        animation: none;
     }
 }
 
 /* ============================================================
-   RESPONSIVE DESIGN - MOBILE (< 640px)
+   E-BOOK EDUKASI PHMB SECTION
    ============================================================ */
 
-@media (max-width: 639px) {
-    .video-education {
-        padding: 40px 0;
+.ebook-section {
+    position: relative;
+    min-height: 360vh;
+    background: linear-gradient(180deg, #F4F9FC 0%, #E8F4FC 50%, #F4F9FC 100%);
+    scroll-margin-top: 72px;
+}
+
+.ebook-sticky {
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    height: calc(100svh - 72px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.ebook-stage {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.ebook-book {
+    position: relative;
+    width: min(460px, 92vw);
+    height: min(620px, calc(100vh - 160px));
+    height: min(620px, calc(100svh - 160px));
+    perspective: 1800px;
+    transform-style: preserve-3d;
+}
+
+.ebook-spine {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: -10px;
+    width: 14px;
+    border-radius: 8px 0 0 8px;
+    background: linear-gradient(90deg, #023368 0%, #0563C1 100%);
+    box-shadow: -4px 8px 18px rgba(3, 74, 148, 0.25);
+    z-index: 1;
+}
+
+.ebook-page-edges {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    right: -8px;
+    width: 12px;
+    border-radius: 0 10px 10px 0;
+    background: repeating-linear-gradient(
+        to right,
+        #F8FAFC 0px,
+        #F8FAFC 2px,
+        #DCEBF7 2px,
+        #DCEBF7 4px
+    );
+    border: 1px solid rgba(5, 99, 193, 0.14);
+    z-index: 1;
+}
+
+.ebook-cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #034A94 0%, #0563C1 55%, #00B4D8 100%);
+    color: #FFFFFF;
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    box-shadow: 0 24px 60px rgba(3, 74, 148, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 5;
+    will-change: transform, opacity;
+}
+
+.ebook-cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.ebook-cover-title {
+    font-size: clamp(30px, 4.5vw, 52px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 560px;
+}
+
+.ebook-cover-sub {
+    font-size: clamp(15px, 1.8vw, 18px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+    margin: 0;
+}
+
+.ebook-cover-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ebook-cover-brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    opacity: 0.9;
+}
+
+.ebook-cover-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    opacity: 0.92;
+}
+
+.ebook-pages {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
+.ebook-page {
+    position: absolute;
+    inset: 0;
+    padding: 28px 26px;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 1px solid rgba(5, 99, 193, 0.14);
+    box-shadow: 0 20px 50px rgba(3, 74, 148, 0.14);
+    transform-origin: left center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+}
+
+.ebook-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, rgba(3, 74, 148, var(--sheet-shadow, 0)) 0%, transparent 45%);
+    pointer-events: none;
+}
+
+.ebook-page--sheet-1 {
+    z-index: 4;
+}
+
+.ebook-page--sheet-2 {
+    z-index: 3;
+}
+
+.ebook-page--sheet-3 {
+    z-index: 2;
+}
+
+.ebook-page-header {
+    margin-bottom: 24px;
+}
+
+.ebook-page-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    background: #E8F4FC;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.ebook-page-title {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    color: var(--dark);
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.ebook-page-lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--dark-2);
+    margin: 0;
+    max-width: 720px;
+}
+
+.ebook-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ebook-checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--dark);
+    background: #F4F9FC;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(5, 99, 193, 0.08);
+}
+
+.ebook-check-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+.ebook-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.ebook-mini-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #F4F9FD;
+    border: 1px solid #DCEBF7;
+}
+
+.ebook-mini-card--warn {
+    background: #FFF9F6;
+    border-color: rgba(240, 90, 40, 0.2);
+}
+
+.ebook-mini-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #E8F4FC;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ebook-mini-icon--warn {
+    background: rgba(240, 90, 40, 0.12);
+    color: var(--orange);
+}
+
+.ebook-mini-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+}
+
+.ebook-mini-card p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--dark-2);
+    margin: 0;
+}
+
+.ebook-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ebook-tab {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid rgba(5, 99, 193, 0.18);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--dark-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms ease;
+}
+
+.ebook-tab:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.ebook-tab:active {
+    transform: scale(0.96);
+}
+
+.ebook-tab--active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FFFFFF;
+}
+
+@media (max-width: 767px) {
+    .ebook-sticky {
+        padding: 12px 14px;
     }
 
-    .video-education-header-wrapper {
-        padding: 0 16px 24px 16px;
+    .ebook-book {
+        height: min(520px, calc(100vh - 165px));
+        height: min(520px, calc(100svh - 165px));
     }
 
-    .video-education-title {
-        font-size: 28px;
-    }
-
-    .video-education-lead {
-        font-size: 15px;
-    }
-
-    .video-carousel-wrapper {
-        height: 360px;
-    }
-
-    .video-carousel-track {
-        gap: 12px;
-        padding: 0 16px;
-    }
-
-    .video-carousel-card {
-        width: 180px;
-        height: 270px;
-    }
-
-    .video-carousel-card-title {
-        font-size: 13px;
-    }
-
-    .video-carousel-card-category,
-    .video-carousel-card-duration {
-        font-size: 10px;
-        padding: 3px 8px;
-    }
-
-    .video-carousel-button {
+    .ebook-spine,
+    .ebook-page-edges {
         display: none;
     }
 
-    /* Adjust modal for mobile */
-    .video-modal-overlay {
-        padding: 16px;
+    .ebook-cover {
+        padding: 28px 22px;
     }
 
-    .video-modal-content {
-        border-radius: 12px;
-        max-width: 100%;
+    .ebook-page {
+        padding: 22px 18px;
     }
 
-    .video-modal-close {
-        width: 40px;
-        height: 40px;
+    .ebook-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ebook-tab {
+        font-size: 11.5px;
+        padding: 6px 11px;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .video-carousel-track {
-        scroll-behavior: auto;
-    }
+.ebook-section--reduced {
+    min-height: auto;
+    padding: 48px 20px;
+}
 
-    .video-carousel-card-img {
-        transition: none;
-    }
+.ebook-section--reduced .ebook-sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 0;
+}
 
-    .video-carousel-card:hover .video-carousel-card-img {
-        transform: none;
-    }
+.ebook-section--reduced .ebook-book {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 
-    .video-carousel-card-play {
-        transition: none;
-    }
+.ebook-section--reduced .ebook-spine,
+.ebook-section--reduced .ebook-page-edges {
+    display: none;
+}
 
-    .video-carousel-card:hover .video-carousel-card-play {
-        opacity: 1 !important;
-    }
-
-    .video-carousel-card-play-button {
-        transition: none;
-    }
-
-    .video-carousel-card:hover .video-carousel-card-play-button {
-        transform: none;
-    }
-
-    .video-carousel-button {
-        transition: none;
-    }
-
-    .video-carousel-button:hover {
-        transform: none;
-    }
+.ebook-section--reduced .ebook-cover,
+.ebook-section--reduced .ebook-pages,
+.ebook-section--reduced .ebook-page {
+    position: relative;
+    inset: auto;
+    height: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
 }
 
 /* ---- Aksesibilitas: reduce motion ---- */
@@ -4839,8 +5905,18 @@ button {
         transform: none !important;
     }
 
+    .testi-carousel-wrapper {
+        overflow-x: auto;
+        cursor: auto;
+    }
+
     .testi-track {
         animation: none !important;
+        transform: none !important;
+    }
+
+    .testi-card--clone {
+        display: none;
     }
 }
 

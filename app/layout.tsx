@@ -26,6 +26,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               opacity: 1 !important;
               transform: none !important;
             }
+            .hero-bg-img {
+              opacity: 1 !important;
+            }
+            .video-education-carousel-wrapper,
+            .arc-card-slot {
+              opacity: 1 !important;
+              visibility: visible !important;
+            }
+            .arc-carousel-track {
+              display: flex;
+              gap: 20px;
+              overflow-x: auto;
+              padding: 0 24px;
+            }
+            .arc-card-slot {
+              position: relative !important;
+              top: auto !important;
+              left: auto !important;
+              margin-top: 0 !important;
+              flex-shrink: 0;
+            }
           `}</style>
         </noscript>
       </body>

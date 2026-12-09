@@ -1,8 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Challenges from "@/components/Challenges";
-import MengenalPHMB from "@/components/MengenalPHMB";
-import Generation from "@/components/Generation";
+import EbookEducation from "@/components/EbookEducation";
 import WoundTypes from "@/components/WoundTypes";
 import VideoEducation from "@/components/VideoEducation";
 import Testimonials from "@/components/Testimonials";
@@ -21,9 +19,7 @@ export default function Home() {
       <ParallaxEffect />
       <main>
         <Hero />
-        <Challenges />
-        <MengenalPHMB />
-        <Generation />
+        <EbookEducation />
         <WoundTypes />
         <VideoEducation />
         <Testimonials />

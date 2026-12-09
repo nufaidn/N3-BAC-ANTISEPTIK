@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Star } from "lucide-react";
 import Reveal from "./Reveal";
 
@@ -63,80 +63,218 @@ const TESTIMONIALS = [
   },
 ];
 
+function wrapNegativeOffset(value: number, span: number): number {
+  if (span <= 0) return 0;
+  let wrapped = value % span;
+  if (wrapped > 0) wrapped -= span;
+  if (wrapped <= -span) wrapped += span;
+  return wrapped;
+}
+
+const AUTO_SCROLL_PX_PER_SEC = 48;
+
 export default function Testimonials() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+
+  const offsetRef = useRef<number>(0);
+  const velocityRef = useRef<number>(0);
+  const spanWidthRef = useRef<number>(0);
+  const rafRef = useRef<number | null>(null);
+  const lastTimeRef = useRef<number | null>(null);
+
+  const isDraggingRef = useRef<boolean>(false);
+  const activePointerIdRef = useRef<number | null>(null);
+  const dragStartXRef = useRef<number>(0);
+  const dragStartYRef = useRef<number>(0);
+  const dragLastXRef = useRef<number>(0);
+  const dragLastTimeRef = useRef<number>(0);
+
   const [activeDot, setActiveDot] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  const measureSpan = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const firstCard = track.children[0] as HTMLElement | undefined;
+    const cloneFirstCard = track.children[TESTIMONIALS.length] as HTMLElement | undefined;
+    if (firstCard && cloneFirstCard && cloneFirstCard.offsetLeft > firstCard.offsetLeft) {
+      spanWidthRef.current = cloneFirstCard.offsetLeft - firstCard.offsetLeft;
+    } else {
+      spanWidthRef.current = track.scrollWidth / 2;
+    }
+    return spanWidthRef.current;
+  }, []);
 
   useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(motionQuery.matches);
+    const onMotionChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    motionQuery.addEventListener("change", onMotionChange);
+
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 1024);
+      measureSpan();
     };
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile, { passive: true });
+    return () => {
+      motionQuery.removeEventListener("change", onMotionChange);
+      window.removeEventListener("resize", checkMobile);
+    };
+  }, [measureSpan]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) setIsVisible(entries[0].isIntersecting);
+      },
+      { rootMargin: "120px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    const removeClones = () => {
-      track.querySelectorAll('[aria-hidden="true"]').forEach((el) => el.remove());
-    };
+    if (isMobile || prefersReducedMotion) {
+      track.style.transform = "";
+      lastTimeRef.current = null;
+      return;
+    }
 
-    const cloneCards = () => {
-      removeClones();
-      const originalCards = Array.from(track.children).filter(
-        (el) => el.getAttribute("aria-hidden") !== "true"
-      );
-      originalCards.forEach((card) => {
-        const cloned = card.cloneNode(true);
-        if (cloned instanceof HTMLElement) {
-          cloned.setAttribute("aria-hidden", "true");
+    const span = measureSpan();
+    if (span > 0 && offsetRef.current === 0) {
+      offsetRef.current = -span * 0.5;
+    }
+
+    const tick = (timestamp: number) => {
+      if (lastTimeRef.current === null) {
+        lastTimeRef.current = timestamp;
+      }
+      const dt = Math.min(0.05, (timestamp - lastTimeRef.current) / 1000);
+      lastTimeRef.current = timestamp;
+
+      const currentSpan = spanWidthRef.current || measureSpan();
+      if (currentSpan > 0) {
+        if (!isDraggingRef.current) {
+          if (Math.abs(velocityRef.current) > 4) {
+            offsetRef.current = wrapNegativeOffset(
+              offsetRef.current + velocityRef.current * dt,
+              currentSpan
+            );
+            velocityRef.current *= Math.exp(-5.5 * dt);
+          } else {
+            velocityRef.current = 0;
+            if (!isHovering) {
+              offsetRef.current = wrapNegativeOffset(
+                offsetRef.current + AUTO_SCROLL_PX_PER_SEC * dt,
+                currentSpan
+              );
+            }
+          }
         }
-        track.appendChild(cloned);
-      });
+        track.style.transform = `translate3d(${offsetRef.current.toFixed(1)}px, 0, 0)`;
+      }
+
+      if (isVisible) {
+        rafRef.current = window.requestAnimationFrame(tick);
+      }
     };
 
-    cloneCards();
-
-    const pause = () => {
-      track.style.animationPlayState = "paused";
-    };
-    const resume = () => {
-      track.style.animationPlayState = "running";
-    };
-
-    const wrapper = document.getElementById("testiCarouselWrapper");
-    if (wrapper) {
-      wrapper.addEventListener("mouseenter", pause);
-      wrapper.addEventListener("mouseleave", resume);
-      wrapper.addEventListener("touchstart", pause, { passive: true });
-      wrapper.addEventListener("touchend", resume, { passive: true });
-      wrapper.addEventListener("touchcancel", resume, { passive: true });
+    if (isVisible) {
+      rafRef.current = window.requestAnimationFrame(tick);
     }
 
     return () => {
-      removeClones();
-      if (wrapper) {
-        wrapper.removeEventListener("mouseenter", pause);
-        wrapper.removeEventListener("mouseleave", resume);
-        wrapper.removeEventListener("touchstart", pause);
-        wrapper.removeEventListener("touchend", resume);
-        wrapper.removeEventListener("touchcancel", resume);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
       }
+      lastTimeRef.current = null;
     };
-  }, []);
+  }, [isMobile, isVisible, isHovering, prefersReducedMotion, measureSpan]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isMobile || prefersReducedMotion || e.button !== 0) return;
+    activePointerIdRef.current = e.pointerId;
+    isDraggingRef.current = false;
+    dragStartXRef.current = e.clientX;
+    dragStartYRef.current = e.clientY;
+    dragLastXRef.current = e.clientX;
+    dragLastTimeRef.current = performance.now();
+    velocityRef.current = 0;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      isMobile ||
+      prefersReducedMotion ||
+      activePointerIdRef.current !== e.pointerId
+    ) {
+      return;
+    }
+
+    const now = performance.now();
+    const dxFromStart = Math.abs(e.clientX - dragStartXRef.current);
+    const dyFromStart = Math.abs(e.clientY - dragStartYRef.current);
+
+    if (!isDraggingRef.current) {
+      if (dyFromStart > 8 && dyFromStart > dxFromStart) {
+        activePointerIdRef.current = null;
+        return;
+      }
+      if (dxFromStart <= 6) return;
+      isDraggingRef.current = true;
+      wrapperRef.current?.classList.add("testi-carousel-wrapper--dragging");
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      dragLastXRef.current = e.clientX;
+      dragLastTimeRef.current = now;
+      return;
+    }
+
+    const dx = e.clientX - dragLastXRef.current;
+    const dt = Math.max(0.008, (now - dragLastTimeRef.current) / 1000);
+    const currentSpan = spanWidthRef.current || measureSpan();
+
+    if (currentSpan > 0) {
+      offsetRef.current = wrapNegativeOffset(offsetRef.current + dx, currentSpan);
+    }
+
+    const instantVelocity = Math.max(-1800, Math.min(1800, dx / dt));
+    velocityRef.current = velocityRef.current * 0.35 + instantVelocity * 0.65;
+
+    dragLastXRef.current = e.clientX;
+    dragLastTimeRef.current = now;
+  };
+
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (activePointerIdRef.current !== e.pointerId) return;
+    const wasDragging = isDraggingRef.current;
+    isDraggingRef.current = false;
+    activePointerIdRef.current = null;
+    if (wasDragging) {
+      wrapperRef.current?.classList.remove("testi-carousel-wrapper--dragging");
+      if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    }
+  };
 
   // Use scroll event for mobile to detect active card
   useEffect(() => {
-    const wrapper = document.getElementById("testiCarouselWrapper");
+    const wrapper = wrapperRef.current;
     if (!wrapper) return;
 
     const handleScrollEvent = () => {
-      const card = wrapper.querySelector('.testi-card') as HTMLElement;
+      const card = wrapper.querySelector(".testi-card") as HTMLElement;
       const cardWidth = card?.getBoundingClientRect().width || 280;
       const gap = 16;
       const scrollPos = wrapper.scrollLeft;
@@ -145,17 +283,16 @@ export default function Testimonials() {
     };
 
     wrapper.addEventListener("scroll", handleScrollEvent, { passive: true });
-
     return () => {
       wrapper.removeEventListener("scroll", handleScrollEvent);
     };
   }, []);
 
   const scrollToDot = (index: number) => {
-    const wrapper = document.getElementById("testiCarouselWrapper");
+    const wrapper = wrapperRef.current;
     if (!wrapper) return;
 
-    const card = wrapper.querySelector('.testi-card') as HTMLElement;
+    const card = wrapper.querySelector(".testi-card") as HTMLElement;
     const cardWidth = card?.getBoundingClientRect().width || 280;
     const gap = 16;
     wrapper.scrollTo({
@@ -165,7 +302,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="testimonials" id="testimoni">
+    <section className="testimonials" id="testimoni" ref={sectionRef}>
       <Reveal as="div" className="testi-section-header">
         <p className="section-tag">Testimoni</p>
         <h2 className="section-title">Apa Kata Konsumen Kami?</h2>
@@ -174,7 +311,17 @@ export default function Testimonials() {
           pengalaman mereka menggunakan N3 BAC.
         </p>
       </Reveal>
-      <div className="testi-carousel-wrapper" id="testiCarouselWrapper">
+      <div
+        className="testi-carousel-wrapper"
+        id="testiCarouselWrapper"
+        ref={wrapperRef}
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+      >
         <div
           className="testi-track"
           id="testiTrack"
@@ -236,6 +383,34 @@ export default function Testimonials() {
                 </div>
               </article>
             )
+          ))}
+          {TESTIMONIALS.map((t) => (
+            <article
+              className="testi-card testi-card--clone"
+              aria-hidden="true"
+              key={`${t.name}-clone`}
+            >
+              <div className="testi-stars">
+                <Star />
+                <Star />
+                <Star />
+                <Star />
+                <Star />
+              </div>
+              <p className="testi-quote">{t.quote}</p>
+              <div className="testi-author">
+                <div
+                  className="testi-avatar"
+                  style={{ background: t.gradient }}
+                >
+                  {t.avatar}
+                </div>
+                <div>
+                  <h4>{t.name}</h4>
+                  <span>{t.role}</span>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

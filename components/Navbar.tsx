@@ -4,11 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronRight, X, MessageCircle } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#tantangan", label: "Tantangan" },
-  { href: "#mengenal-phmb", label: "Mengenal PHMB" },
-  { href: "#mengapa-phmb", label: "Mengapa PHMB" },
-  { href: "#jenis-luka", label: "Indikasi" },
   { href: "#edukasi", label: "Edukasi" },
+  { href: "#jenis-luka", label: "Indikasi" },
+  { href: "#video", label: "Video" },
   { href: "#testimoni", label: "Testimoni" },
 ];
 
@@ -22,6 +20,12 @@ export default function Navbar() {
   const [closing, setClosing] = useState(false);
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [indicator, setIndicator] = useState<{ x: number; width: number; visible: boolean }>({
+    x: 0,
+    width: 0,
+    visible: false,
+  });
+  const navRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -53,9 +57,30 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const nav = navRef.current;
+      if (!nav || !active) {
+        setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+        return;
+      }
+      const activeLink = nav.querySelector<HTMLAnchorElement>(`a[href="${active}"]`);
+      if (!activeLink) return;
+      setIndicator({
+        x: activeLink.offsetLeft,
+        width: activeLink.offsetWidth,
+        visible: true,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator, { passive: true });
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [active]);
 
   // Focus trap
   useEffect(() => {
@@ -129,7 +154,7 @@ export default function Navbar() {
           <a href="#home" className="logo">
             <img src="/img/logo.png" alt="N3 ENTRI" className="logo-img" />
           </a>
-          <nav className="nav-links" id="navLinks">
+          <nav className="nav-links" id="navLinks" ref={navRef}>
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -139,6 +164,15 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            <span
+              className="nav-active-indicator"
+              aria-hidden="true"
+              style={{
+                width: `${indicator.width}px`,
+                transform: `translate3d(${indicator.x}px, 0, 0)`,
+                opacity: indicator.visible ? 1 : 0,
+              }}
+            />
           </nav>
           <div className="navbar-actions">
             <a href="#kontak" className="nav-cta">
