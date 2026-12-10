@@ -1,0 +1,333 @@
+/* ============================================================
+   E-BOOK EDUKASI - TAHAP 1 (COVER + LAYOUT AWAL)
+   Desktop only: 1024px+
+   ============================================================ */
+
+/* Mobile/Tablet: Hide for now (placeholder) */
+.section {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .section {
+        display: block;
+        position: relative;
+        height: calc(100vh - 72px);
+        height: calc(100svh - 72px);
+        background: linear-gradient(180deg, #F4F9FC 0%, #E8F4FC 50%, #F4F9FC 100%);
+        scroll-margin-top: 72px;
+        overflow: hidden;
+    }
+
+    .sectionOpened {
+        overflow: visible;
+    }
+
+    .stickyViewport {
+        position: sticky;
+        top: 72px;
+        height: calc(100vh - 72px);
+        height: calc(100svh - 72px);
+        width: 100%;
+        overflow: hidden;
+    }
+}
+
+.container {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 100%;
+        gap: 40px;
+        padding: 60px 60px;
+        align-items: center;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+}
+
+/* ============================================================
+   KOLOM KIRI: TEKS
+   ============================================================ */
+.leftColumn {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .leftColumn {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-right: 40px;
+    }
+}
+
+.title {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--dark, #1A2B3C);
+    margin: 0;
+    max-width: 500px;
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--dark-2, #2D3E50);
+    margin: 0;
+    max-width: 480px;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--mid, #5A6B7D);
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   KOLOM KANAN: BUKU 3D
+   ============================================================ */
+.rightColumn {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+@media (min-width: 1024px) {
+    .rightColumn {
+        display: flex;
+    }
+}
+
+/* Book wrapper (animasi posisi + scale) */
+.bookWrapper {
+    position: relative;
+    width: 520px;
+    height: 700px;
+}
+
+/* Floating animation saat tertutup */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.bookWrapper:not(.bookWrapperOpened):not(:hover) {
+    animation: floating 4s ease-in-out infinite;
+}
+
+/* 3D Scene (perspective + preserve-3d) */
+.bookScene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 2200px;
+    transform-style: preserve-3d;
+}
+
+/* ============================================================
+   COVER FLAP (3D dengan 2 sisi)
+   ============================================================ */
+.cover {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    cursor: pointer;
+    transition: box-shadow 300ms ease, transform 300ms ease;
+}
+
+.cover:not(.coverOpened):hover {
+    box-shadow: 0 32px 80px rgba(3, 74, 148, 0.4);
+    transform: rotateX(-8deg) rotateZ(4deg);
+}
+
+.coverOpened {
+    cursor: default;
+}
+
+.pageMotionInner {
+    width: 100%;
+    height: 100%;
+}
+
+/* Sisi depan: Cover biru */
+.coverFront {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #034A94 0%, #0563C1 55%, #00B4D8 100%);
+    border-radius: 20px;
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: center;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 24px 60px rgba(3, 74, 148, 0.28);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    width: fit-content;
+    text-transform: uppercase;
+}
+
+.coverTitle {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+/* Sisi belakang: Halaman kiri */
+.coverBack {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    border-radius: 20px 6px 6px 20px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1A2B3C;
+    border: 1px solid rgba(5, 99, 193, 0.14);
+    box-shadow: inset -18px 0 28px -18px rgba(3, 74, 148, 0.18), 0 20px 50px rgba(3, 74, 148, 0.14);
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* ============================================================
+   HALAMAN KANAN (Di belakang cover, statis)
+   ============================================================ */
+.pageRight {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    border-radius: 6px 20px 20px 6px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1A2B3C;
+    border: 1px solid rgba(5, 99, 193, 0.14);
+    box-shadow: inset 18px 0 28px -18px rgba(3, 74, 148, 0.18), 0 20px 50px rgba(3, 74, 148, 0.14);
+    z-index: -1;
+}
+
+/* Placeholder content */
+.placeholder {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--mid, #5A6B7D);
+    text-align: center;
+}
+
+/* ============================================================
+   HINT (Tengah sampul buku)
+   ============================================================ */
+.coverHint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin-top: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.hintIcon {
+    width: 18px;
+    height: 18px;
+    color: #FFFFFF;
+    animation: bounce 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+.hiddenButton {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .cover {
+        transition: none;
+    }
+
+    .bookWrapper {
+        animation: none;
+    }
+
+    .cover:hover {
+        transform: none;
+        transition: none;
+    }
+
+    .coverHint {
+        animation: none;
+        opacity: 1;
+    }
+
+    .hintIcon {
+        animation: none;
+        transform: none;
+    }
+}
