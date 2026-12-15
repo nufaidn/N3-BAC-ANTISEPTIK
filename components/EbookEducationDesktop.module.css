@@ -157,52 +157,94 @@
     transform: rotateX(-8deg) rotateZ(4deg);
 }
 
-.coverOpened {
-    cursor: default;
-}
-
 .pageMotionInner {
     width: 100%;
     height: 100%;
 }
 
-/* Sisi depan: Cover biru */
+/* Sisi depan: Cover dengan gambar */
 .coverFront {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #034A94 0%, #0563C1 55%, #00B4D8 100%);
+    background: url('https://res.cloudinary.com/yy5fen2q/image/upload/v1797297903/Panduan_Edukasi_PHMB_Modern_if4lzx.png') center/cover no-repeat;
     border-radius: 20px;
-    padding: 44px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    justify-content: center;
     color: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 24px 60px rgba(3, 74, 148, 0.28);
+    box-shadow:
+        0 32px 80px rgba(3, 74, 148, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    overflow: hidden;
 }
 
-/* Badge */
+/* Multiple layered overlays untuk sophisticated depth */
+.coverFront::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: 
+        /* Top-right light corner */
+        radial-gradient(ellipse 400px 300px at 110% -20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        /* Bottom-left dark corner untuk depth */
+        radial-gradient(ellipse 300px 400px at -10% 120%, rgba(5, 99, 193, 0.25) 0%, transparent 50%),
+        /* Subtle diagonal stripes untuk texture */
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 255, 255, 0.02) 10px,
+            rgba(255, 255, 255, 0.02) 20px
+        );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Animated geometric accent shape (top right) */
+.coverFront::after {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -60px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: softGlow 7s ease-in-out infinite;
+}
+
+/* Badge dengan styling modern - disembunyikan karena pakai gambar cover */
 .badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 8px 14px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 999px;
-    width: fit-content;
-    text-transform: uppercase;
+    display: none;
 }
 
+/* Cover content wrapper - disembunyikan karena pakai gambar cover */
+.coverContent {
+    display: none;
+}
+
+/* Title section - disembunyikan */
+.coverTitleWrapper {
+    display: none;
+}
+
+/* Cover title - disembunyikan */
 .coverTitle {
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    display: none;
+}
+
+/* Cover subtitle - disembunyikan */
+.coverSubtitle {
+    display: none;
+}
+
+/* Cover brand text - disembunyikan */
+.coverBrand {
+    display: none;
 }
 
 /* Sisi belakang: Halaman kiri */
@@ -252,22 +294,16 @@
 }
 
 /* ============================================================
-   HINT (Tengah sampul buku)
+   HINT (Tombol interaktif di bawah sampul) - disembunyikan karena pakai gambar cover
    ============================================================ */
 .coverHint {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    margin-top: 8px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    font-size: 14px;
-    font-weight: 600;
-    color: #FFFFFF;
-    animation: pulse 2s ease-in-out infinite;
+    display: none;
+}
+
+.coverHint:hover {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.15) 100%);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
 }
 
 .hintIcon {
@@ -292,6 +328,17 @@
     }
     50% {
         transform: translateY(-8px);
+    }
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
     }
 }
 

@@ -135,8 +135,14 @@ export default function EbookEducationDesktop() {
                   }}
                 >
                   <div className={styles.coverFront}>
-                    <div className={styles.badge}>E-BOOK EDUKASI</div>
-                    <div className={styles.coverTitle}>Edukasi Tentang PHMB</div>
+                    <div className={styles.coverContent}>
+                      <div className={styles.badge}>E-BOOK EDUKASI</div>
+                      <div className={styles.coverTitleWrapper}>
+                        <div className={styles.coverTitle}>Edukasi Tentang PHMB</div>
+                        <div className={styles.coverSubtitle}>Panduan Lengkap Perawatan Luka</div>
+                      </div>
+                      <div className={styles.coverBrand}>N3 BAC · PHMB 0,1%</div>
+                    </div>
                     {!isBookOpened && (
                       <div className={styles.coverHint}>
                         <svg className={styles.hintIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -193,7 +199,7 @@ export default function EbookEducationDesktop() {
                           blocks={[]}
                           pageNumber={currentSpread.pageNum * 2}
                           showProductImage={true}
-                          productImageSrc={PRODUCT_IMAGES.n3bac_main}
+                          productVideoSrc="https://res.cloudinary.com/yy5fen2q/video/upload/v1797299752/MengenalPHMBmp4_lamkb8.mp4"
                           spreadNum={currentSpread.pageNum}
                           side="right"
                           footerLabel={currentSpread.chapterTitle}

@@ -182,6 +182,44 @@
   height: 100%;
 }
 
+.videoWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fullscreenButton {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(5, 99, 193, 0.85);
+  border: none;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms ease, background 200ms ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.videoWrapper:hover .fullscreenButton {
+  opacity: 1;
+}
+
+.fullscreenButton:hover {
+  background: rgba(3, 74, 148, 0.95);
+}
+
 .productImage {
   max-width: 92%;
   max-height: 440px;
@@ -189,6 +227,13 @@
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 14px 28px rgba(3, 74, 148, 0.18));
+}
+
+.productVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 /* Page corner footer */

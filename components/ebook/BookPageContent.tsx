@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Maximize2 } from "lucide-react";
 import { AtomicBlock } from "@/components/ebook/usePagination";
 import { ContentBlock } from "@/data/educationBook";
 import styles from "./BookPageContent.module.css";
@@ -13,6 +13,7 @@ interface BookPageContentProps {
   pageNumber?: number;
   showProductImage?: boolean;
   productImageSrc?: string;
+  productVideoSrc?: string;
   spreadNum?: number;
   side?: "left" | "right";
   footerLabel?: string;
@@ -27,11 +28,14 @@ export default function BookPageContent({
   pageNumber,
   showProductImage,
   productImageSrc,
+  productVideoSrc,
   spreadNum,
   side,
   footerLabel,
 }: BookPageContentProps) {
   const contentRef = useRef<HTMLDivElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Check for DOM overflow after render
   useEffect(() => {
@@ -39,6 +43,17 @@ export default function BookPageContent({
       (window as any).__checkSpreadOverflow(spreadNum, side, contentRef.current);
     }
   }, [spreadNum, side, blocks]);
+
+  const toggleFullscreen = () => {
+    if (!videoRef.current) return;
+    if (!document.fullscreenElement) {
+      videoRef.current.requestFullscreen().catch((err) => {
+        console.error('Fullscreen error:', err);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  };
 
   return (
     <div className={styles.pageContainer} ref={contentRef} data-testid={`content-${side}`}>
@@ -106,8 +121,29 @@ export default function BookPageContent({
         </div>
       ) : null}
 
-      {/* Product Image (jika ada ruang) */}
-      {showProductImage && productImageSrc && (
+      {/* Product Image/Video (jika ada ruang) */}
+      {showProductImage && productVideoSrc ? (
+        <div className={styles.productArea}>
+          <div className={styles.videoWrapper}>
+            <video
+              ref={videoRef}
+              src={productVideoSrc}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className={styles.productVideo}
+            />
+            <button
+              className={styles.fullscreenButton}
+              onClick={toggleFullscreen}
+              aria-label="Fullscreen video"
+            >
+              <Maximize2 size={16} />
+            </button>
+          </div>
+        </div>
+      ) : showProductImage && productImageSrc ? (
         <div className={styles.productArea}>
           <img
             src={productImageSrc}
@@ -115,7 +151,7 @@ export default function BookPageContent({
             className={styles.productImage}
           />
         </div>
-      )}
+      ) : null}
 
       {/* Page Corner Footer (left page -> bottom-left, right page -> bottom-right) */}
       {(pageNumber !== undefined || footerLabel) && (
