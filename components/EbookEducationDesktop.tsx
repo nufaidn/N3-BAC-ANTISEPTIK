@@ -32,6 +32,10 @@ export default function EbookEducationDesktop() {
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (!isBookOpened || spreads.length === 0) return;
+
+    // Skip scroll-driven animation if prefers-reduced-motion is enabled
+    if (prefersReducedMotion) return;
+
     const nextIndex = Math.min(
       spreads.length - 1,
       Math.max(0, Math.floor(latest * spreads.length))
@@ -93,6 +97,7 @@ export default function EbookEducationDesktop() {
               Panduan ringkas mengenal PHMB, keunggulannya, dan tantangan dalam perawatan luka.
             </p>
             <p className={styles.label}>N3 BAC · PHMB 0,1%</p>
+            <p className={styles.hintText}>Klik Buku</p>
           </motion.div>
 
           {/* KOLOM KANAN: Buku 3D */}
@@ -198,8 +203,16 @@ export default function EbookEducationDesktop() {
                         <BookPageContent
                           blocks={[]}
                           pageNumber={currentSpread.pageNum * 2}
-                          showProductImage={true}
-                          productVideoSrc="https://res.cloudinary.com/yy5fen2q/video/upload/v1797299752/MengenalPHMBmp4_lamkb8.mp4"
+                          showProductImage={currentSpread.chapterTitle === "Mengapa PHMB" || currentSpread.chapterTitle === "Mengenal PHMB" || currentSpread.chapterTitle === "Tantangan dalam Perawatan Luka"}
+                          productVideoSrc={
+                            currentSpread.chapterTitle === "Mengapa PHMB"
+                              ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797385742/Spray_bottle_releasing_vb4bvp.mp4"
+                              : currentSpread.chapterTitle === "Mengenal PHMB"
+                              ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797299752/MengenalPHMBmp4_lamkb8.mp4"
+                              : currentSpread.chapterTitle === "Tantangan dalam Perawatan Luka"
+                              ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797386536/Antiseptic_spray_bottle_qbnwcn.mp4"
+                              : undefined
+                          }
                           spreadNum={currentSpread.pageNum}
                           side="right"
                           footerLabel={currentSpread.chapterTitle}

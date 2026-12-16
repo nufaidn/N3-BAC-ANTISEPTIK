@@ -22,11 +22,6 @@ const MARKETPLACES = [
   },
   {
     href: TOKOPEDIA_URL,
-    label: "Belanja di Tokopedia",
-    icon: <img src="/img/logo-tokopedia.png" alt="Tokopedia" className="mkt-img-tokopedia" />,
-  },
-  {
-    href: TOKOPEDIA_URL,
     label: "Belanja di TikTok Shop",
     icon: <img src="https://cdn.simpleicons.org/tiktok/white" alt="TikTok" width="18" height="18" />,
   },

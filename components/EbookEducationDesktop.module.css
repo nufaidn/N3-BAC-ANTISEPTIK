@@ -93,6 +93,25 @@
     text-transform: uppercase;
 }
 
+.hintText {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary, #0563C1);
+    margin: 8px 0 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hintText::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--primary, #0563C1);
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
 /* ============================================================
    KOLOM KANAN: BUKU 3D
    ============================================================ */

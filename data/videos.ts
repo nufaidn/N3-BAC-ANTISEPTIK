@@ -36,8 +36,8 @@ export const VIDEOS: Video[] = [
     category: "Fun Moments",
     duration: "2:15",
     provider: "file",
-    src: "https://res.cloudinary.com/dtsrtikhr/video/upload/v1796628629/konten_1_n3_yxuxuq.mp4",
-    thumbnail: "https://res.cloudinary.com/dtsrtikhr/video/upload/ar_9:16,c_fill/so_15s/konten_1_n3_yxuxuq.jpg",
+    src: "https://res.cloudinary.com/dtsrtikhr/video/upload/v1797392330/Konten_2_ul4tvb.mp4",
+    thumbnail: "https://res.cloudinary.com/dtsrtikhr/video/upload/ar_9:16,c_fill/so_0s/Konten_2_ul4tvb.jpg",
   },
   {
     id: "video-3",
@@ -46,7 +46,7 @@ export const VIDEOS: Video[] = [
     category: "Creative",
     duration: "1:30",
     provider: "file",
-    src: "https://res.cloudinary.com/dtsrtikhr/video/upload/v1796628629/konten_1_n3_yxuxuq.mp4",
-    thumbnail: "https://res.cloudinary.com/dtsrtikhr/video/upload/ar_9:16,c_fill/so_30s/konten_1_n3_yxuxuq.jpg",
+    src: "https://res.cloudinary.com/dtsrtikhr/video/upload/v1797392325/Konten_3_g9lz24.mp4",
+    thumbnail: "https://res.cloudinary.com/dtsrtikhr/video/upload/ar_9:16,c_fill/so_0s/Konten_3_g9lz24.jpg",
   },
 ];
