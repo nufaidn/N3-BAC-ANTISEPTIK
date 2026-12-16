@@ -10,7 +10,7 @@ const WHATSAPP_MESSAGE = encodeURIComponent(
 const WHATSAPP_URL = `https://wa.me/6282324764733?text=${WHATSAPP_MESSAGE}`;
 const SHOPEE_URL =
   "https://shopee.co.id/Pembersih-Luka-Antiseptik-N3-BAC-ENTRI-i.25320656.51059982902";
-const TOKOPEDIA_URL = "https://vt.tokopedia.com/t/ZS96tu4dADshb-PYTwJ/";
+const TIKTOK_URL = "https://vt.tokopedia.com/t/ZS9aMGrb9SmvE-399KO/";
 
 const MARKETPLACES = [
   {
@@ -21,7 +21,7 @@ const MARKETPLACES = [
     ),
   },
   {
-    href: TOKOPEDIA_URL,
+    href: TIKTOK_URL,
     label: "Belanja di TikTok Shop",
     icon: <img src="https://cdn.simpleicons.org/tiktok/white" alt="TikTok" width="18" height="18" />,
   },
