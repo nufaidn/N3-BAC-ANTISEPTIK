@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import BookPageContent from "@/components/ebook/BookPageContent";
+import CaraPakaiPageContent from "@/components/ebook/CaraPakaiPageContent";
 import { usePagination } from "@/components/ebook/usePagination";
 import { EDUCATION_CHAPTERS, PRODUCT_IMAGES } from "@/data/educationBook";
 import styles from "./EbookEducationDesktop.module.css";
@@ -169,17 +170,26 @@ export default function EbookEducationDesktop() {
                           exit={{ opacity: prefersReducedMotion ? 1 : 0 }}
                           transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
                         >
-                          <BookPageContent
-                            blocks={[...currentSpread.leftBlocks, ...currentSpread.rightBlocks]}
-                            fullBlocks={currentPage?.blocks}
-                            tag={currentPage?.tag ?? currentSpread.pageTag}
-                            title={currentPage?.title ?? currentSpread.chapterTitle}
-                            lead={currentPage?.lead ?? ""}
-                            pageNumber={currentSpread.pageNum * 2 - 1}
-                            spreadNum={currentSpread.pageNum}
-                            side="left"
-                            footerLabel={currentSpread.chapterTitle}
-                          />
+                          {currentSpread.chapterTitle === "Cara Pakai" ? (
+                            <CaraPakaiPageContent
+                              pageNumber={currentSpread.pageNum * 2 - 1}
+                              spreadNum={currentSpread.pageNum}
+                              side="left"
+                              footerLabel="Cara Pakai"
+                            />
+                          ) : (
+                            <BookPageContent
+                              blocks={[...currentSpread.leftBlocks, ...currentSpread.rightBlocks]}
+                              fullBlocks={currentPage?.blocks}
+                              tag={currentPage?.tag ?? currentSpread.pageTag}
+                              title={currentPage?.title ?? currentSpread.chapterTitle}
+                              lead={currentPage?.lead ?? ""}
+                              pageNumber={currentSpread.pageNum * 2 - 1}
+                              spreadNum={currentSpread.pageNum}
+                              side="left"
+                              footerLabel={currentSpread.chapterTitle}
+                            />
+                          )}
                         </motion.div>
                       </AnimatePresence>
                     ) : (
@@ -200,23 +210,32 @@ export default function EbookEducationDesktop() {
                         exit={{ opacity: prefersReducedMotion ? 1 : 0 }}
                         transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
                       >
-                        <BookPageContent
-                          blocks={[]}
-                          pageNumber={currentSpread.pageNum * 2}
-                          showProductImage={currentSpread.chapterTitle === "Mengapa PHMB" || currentSpread.chapterTitle === "Mengenal PHMB" || currentSpread.chapterTitle === "Tantangan dalam Perawatan Luka"}
-                          productVideoSrc={
-                            currentSpread.chapterTitle === "Mengapa PHMB"
-                              ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797385742/Spray_bottle_releasing_vb4bvp.mp4"
-                              : currentSpread.chapterTitle === "Mengenal PHMB"
-                              ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797299752/MengenalPHMBmp4_lamkb8.mp4"
-                              : currentSpread.chapterTitle === "Tantangan dalam Perawatan Luka"
-                              ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797386536/Antiseptic_spray_bottle_qbnwcn.mp4"
-                              : undefined
-                          }
-                          spreadNum={currentSpread.pageNum}
-                          side="right"
-                          footerLabel={currentSpread.chapterTitle}
-                        />
+                        {currentSpread.chapterTitle === "Cara Pakai" ? (
+                          <CaraPakaiPageContent
+                            pageNumber={currentSpread.pageNum * 2}
+                            spreadNum={currentSpread.pageNum}
+                            side="right"
+                            footerLabel="Cara Pakai"
+                          />
+                        ) : (
+                          <BookPageContent
+                            blocks={[]}
+                            pageNumber={currentSpread.pageNum * 2}
+                            showProductImage={currentSpread.chapterTitle === "Mengapa PHMB" || currentSpread.chapterTitle === "Mengenal PHMB" || currentSpread.chapterTitle === "Tantangan dalam Perawatan Luka"}
+                            productVideoSrc={
+                              currentSpread.chapterTitle === "Mengapa PHMB"
+                                ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797385742/Spray_bottle_releasing_vb4bvp.mp4"
+                                : currentSpread.chapterTitle === "Mengenal PHMB"
+                                ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797299752/MengenalPHMBmp4_lamkb8.mp4"
+                                : currentSpread.chapterTitle === "Tantangan dalam Perawatan Luka"
+                                ? "https://res.cloudinary.com/yy5fen2q/video/upload/v1797386536/Antiseptic_spray_bottle_qbnwcn.mp4"
+                                : undefined
+                            }
+                            spreadNum={currentSpread.pageNum}
+                            side="right"
+                            footerLabel={currentSpread.chapterTitle}
+                          />
+                        )}
                       </motion.div>
                     </AnimatePresence>
                   </div>

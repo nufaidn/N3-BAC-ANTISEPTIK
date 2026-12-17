@@ -8,8 +8,7 @@ const WHATSAPP_MESSAGE = encodeURIComponent(
   "Halo, saya ingin memesan N3 BAC Antiseptik Pembersih Luka."
 );
 const WHATSAPP_URL = `https://wa.me/6282324764733?text=${WHATSAPP_MESSAGE}`;
-const SHOPEE_URL =
-  "https://shopee.co.id/Pembersih-Luka-Antiseptik-N3-BAC-ENTRI-i.25320656.51059982902";
+const SHOPEE_URL = "https://s.shopee.co.id/1qeRBwxHyG";
 const TIKTOK_URL = "https://vt.tokopedia.com/t/ZS9aMGrb9SmvE-399KO/";
 
 const MARKETPLACES = [

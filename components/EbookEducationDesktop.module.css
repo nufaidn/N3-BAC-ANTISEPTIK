@@ -14,7 +14,11 @@
         position: relative;
         height: calc(100vh - 72px);
         height: calc(100svh - 72px);
-        background: linear-gradient(180deg, #F4F9FC 0%, #E8F4FC 50%, #F4F9FC 100%);
+        background:
+            radial-gradient(circle 310px at 150px 130px, rgba(44,196,192,0.35) 0%, rgba(44,196,192,0) 100%),
+            radial-gradient(circle 380px at calc(100% - 180px) 500px, rgba(10,116,201,0.30) 0%, rgba(10,116,201,0) 100%),
+            radial-gradient(ellipse 350px 210px at calc(28% + 350px) calc(100% - 90px), rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%),
+            linear-gradient(180deg, #F3F9FF 0%, #E4F1FD 45%, #D5ECF8 100%);
         scroll-margin-top: 72px;
         overflow: hidden;
     }

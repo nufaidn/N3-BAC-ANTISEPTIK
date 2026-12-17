@@ -7,6 +7,7 @@ import {
   Skull,
   Sparkles,
   Target,
+  Check,
   LucideIcon,
 } from "lucide-react";
 
@@ -134,6 +135,48 @@ export const EDUCATION_CHAPTERS: Chapter[] = [
       },
     ],
   },
+  {
+    id: 4,
+    chapterTitle: "Cara Pakai",
+    pages: [
+      {
+        tag: "HALAMAN 4 · CARA PAKAI",
+        title: "Cara Pakai N3 BAC",
+        lead: "Ikuti tiga langkah sederhana berikut. Gunakan sesuai kebutuhan dan kondisi luka.",
+        blocks: [
+          {
+            type: "cards",
+            items: [
+              {
+                id: "step-1",
+                icon: Droplets,
+                title: "Bersihkan Area Luka",
+                desc: "Bersihkan area sekitar luka dari kotoran sebelum perawatan. Pastikan tangan dan alat yang digunakan dalam kondisi bersih.",
+              },
+              {
+                id: "step-2",
+                icon: Droplets,
+                title: "Semprotkan N3 BAC",
+                desc: "Semprotkan secukupnya pada permukaan luka dari jarak yang sesuai. Biarkan bekerja untuk membantu membersihkan area luka.",
+              },
+              {
+                id: "step-3",
+                icon: Check,
+                title: "Tutup Bila Perlu",
+                desc: "Biarkan sejenak, lalu tutup dengan kasa steril sesuai kebutuhan. Ganti perban secara teratur untuk menjaga kebersihan.",
+              },
+              {
+                id: "note-1",
+                icon: Check,
+                title: "Gunakan Secara Teratur",
+                desc: "Gunakan N3 BAC secara teratur sesuai kebutuhan perawatan luka untuk mendukung proses pemulihan yang optimal.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 // Untuk referensi mobile/carousel: tab navigation
@@ -142,6 +185,7 @@ export const BOOK_TABS = [
   { label: "1. Mengenal PHMB", targetProgress: 0.34 },
   { label: "2. Mengapa PHMB", targetProgress: 0.6 },
   { label: "3. Tantangan", targetProgress: 0.86 },
+  { label: "4. Cara Pakai", targetProgress: 1.0 },
 ];
 
 // Cover text dan metadata

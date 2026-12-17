@@ -13,7 +13,9 @@ import {
   Skull,
   Sparkles,
   Target,
+  Maximize2,
 } from "lucide-react";
+import { BOOK_TABS } from "@/data/educationBook";
 
 const PHMB_CHECKS = [
   "Antimikroba spektrum luas dengan aktivitas terhadap mikroorganisme tertentu, termasuk bakteri dan beberapa jenis jamur.",
@@ -71,11 +73,31 @@ const CHALLENGES = [
   },
 ];
 
-const BOOK_TABS = [
-  { label: "Sampul", targetProgress: 0.05 },
-  { label: "1. Mengenal PHMB", targetProgress: 0.34 },
-  { label: "2. Mengapa PHMB", targetProgress: 0.6 },
-  { label: "3. Tantangan", targetProgress: 0.86 },
+const CARA_PAKAI_STEPS = [
+  {
+    id: "step-1",
+    icon: Droplets,
+    title: "Bersihkan Area Luka",
+    desc: "Bersihkan area sekitar luka dari kotoran sebelum perawatan. Pastikan tangan dan alat yang digunakan dalam kondisi bersih.",
+  },
+  {
+    id: "step-2",
+    icon: Droplets,
+    title: "Semprotkan N3 BAC",
+    desc: "Semprotkan secukupnya pada permukaan luka dari jarak yang sesuai. Biarkan bekerja untuk membantu membersihkan area luka.",
+  },
+  {
+    id: "step-3",
+    icon: Check,
+    title: "Tutup Bila Perlu",
+    desc: "Biarkan sejenak, lalu tutup dengan kasa steril sesuai kebutuhan. Ganti perban secara teratur untuk menjaga kebersihan.",
+  },
+  {
+    id: "note-1",
+    icon: Check,
+    title: "Gunakan Secara Teratur",
+    desc: "Gunakan N3 BAC secara teratur sesuai kebutuhan perawatan luka untuk mendukung proses pemulihan yang optimal.",
+  },
 ];
 
 function easeInOutCubic(t: number): number {
@@ -87,10 +109,13 @@ export default function EbookEducation() {
   const coverRef = useRef<HTMLDivElement | null>(null);
   const page1Ref = useRef<HTMLElement | null>(null);
   const page2Ref = useRef<HTMLElement | null>(null);
+  const page3Ref = useRef<HTMLElement | null>(null);
   const targetProgressRef = useRef(0);
   const smoothProgressRef = useRef(0);
   const [activeStage, setActiveStage] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -151,8 +176,9 @@ export default function EbookEducation() {
       applySheetFlip(coverRef.current, 0.04, 0.22);
       applySheetFlip(page1Ref.current, 0.30, 0.24);
       applySheetFlip(page2Ref.current, 0.58, 0.24);
+      applySheetFlip(page3Ref.current, 0.82, 0.18);
 
-      const stage = next < 0.16 ? 0 : next < 0.42 ? 1 : next < 0.70 ? 2 : 3;
+      const stage = next < 0.16 ? 0 : next < 0.42 ? 1 : next < 0.70 ? 2 : next < 0.88 ? 3 : 4;
       setActiveStage((prev) => (prev !== stage ? stage : prev));
 
       if (Math.abs(target - next) >= 0.0004) {
@@ -194,6 +220,28 @@ export default function EbookEducation() {
       top: sectionTop + scrollable * target,
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
+  };
+
+  const handleStepClick = (index: number) => {
+    setActiveStep(index);
+  };
+
+  const handleStepKeyDown = (e: React.KeyboardEvent, index: number) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleStepClick(index);
+    }
+  };
+
+  const toggleFullscreen = () => {
+    if (!videoRef.current) return;
+    if (!document.fullscreenElement) {
+      videoRef.current.requestFullscreen().catch((err: unknown) => {
+        console.error('Fullscreen error:', err);
+      });
+    } else {
+      document.exitFullscreen();
+    }
   };
 
   return (
@@ -319,6 +367,70 @@ export default function EbookEducation() {
                       </div>
                     </div>
                   ))}
+                </div>
+              </article>
+
+              {/* Page 4: Cara Pakai */}
+              <article
+                ref={page3Ref}
+                className="ebook-page ebook-page--sheet-4"
+                aria-hidden={!prefersReducedMotion && activeStage !== 4}
+              >
+                <div className="ebook-page-header">
+                  <span className="ebook-page-tag">HALAMAN 4 · CARA PAKAI</span>
+                  <h2 className="ebook-page-title">Cara Pakai N3 BAC</h2>
+                  <p className="ebook-page-lead">
+                    Ikuti tiga langkah sederhana berikut.
+                    {/* TODO: Remove this comment after verifying with official instructions: [Sesuaikan dengan petunjuk penggunaan resmi pada kemasan] */}
+                  </p>
+                </div>
+                <div className="ebook-cards-grid" role="tablist" aria-label="Langkah penggunaan N3 BAC">
+                  {CARA_PAKAI_STEPS.map((step, index) => {
+                    const Icon = step.icon;
+                    const isActive = activeStep === index;
+                    return (
+                      <button
+                        key={step.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-controls={`step-video-${index}`}
+                        className={`ebook-mini-card ebook-mini-card--step${isActive ? " ebook-mini-card--active" : ""}`}
+                        onClick={() => handleStepClick(index)}
+                        onKeyDown={(e) => handleStepKeyDown(e, index)}
+                      >
+                        <span className={`ebook-mini-icon${isActive ? " ebook-mini-icon--active" : ""}`}>
+                          <Icon size={18} />
+                        </span>
+                        <div>
+                          <h3>{step.title}</h3>
+                          <p>{step.desc}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                {/* Video Area */}
+                <div className="ebook-video-area">
+                  <div className="ebook-video-wrapper">
+                    <video
+                      ref={videoRef}
+                      src="https://res.cloudinary.com/dtsrtikhr/video/upload/v1797476727/Applying_medical_spray_to_arm_efdfaebe_prlixv.mp4"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="ebook-step-video"
+                      id={`step-video-${activeStep}`}
+                    />
+                    <button
+                      className="ebook-fullscreen-button"
+                      onClick={toggleFullscreen}
+                      aria-label="Fullscreen video"
+                    >
+                      <Maximize2 size={16} />
+                    </button>
+                  </div>
                 </div>
               </article>
             </div>

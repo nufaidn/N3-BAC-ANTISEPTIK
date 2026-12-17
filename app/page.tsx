@@ -4,6 +4,7 @@ import EbookEducation from "@/components/EbookEducation";
 import WoundTypes from "@/components/WoundTypes";
 import VideoEducation from "@/components/VideoEducation";
 import Testimonials from "@/components/Testimonials";
+import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SiteEffects from "@/components/SiteEffects";
@@ -23,6 +24,7 @@ export default function Home() {
         <WoundTypes />
         <VideoEducation />
         <Testimonials />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

@@ -1,0 +1,270 @@
+/* Cara Pakai Page Content - Interactive step selection */
+
+.pageContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 36px 36px 44px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFE 100%);
+  overflow: hidden;
+  font-family: var(--font, 'Plus Jakarta Sans', sans-serif);
+}
+
+.pageContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 36px;
+  right: 36px;
+  height: 3px;
+  background: linear-gradient(90deg, #0563C1 0%, #00B4D8 100%);
+  border-radius: 0 0 4px 4px;
+  opacity: 0.85;
+}
+
+.pageContainer::after {
+  content: "";
+  position: absolute;
+  bottom: 42px;
+  left: 36px;
+  right: 36px;
+  height: 1px;
+  background: rgba(5, 99, 193, 0.1);
+}
+
+.header {
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #0563C1;
+  background: #E8F4FC;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1A2B3C;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2D3E50;
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Step Cards */
+.stepCards {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.stepCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #F4F9FD;
+  border: 1px solid #DCEBF7;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: all 200ms ease;
+  outline: none;
+}
+
+.stepCard:hover {
+  background: #F0F7FE;
+  border-color: #B8DCF0;
+}
+
+.stepCard:focus-visible {
+  outline: 2px solid #0563C1;
+  outline-offset: 2px;
+}
+
+.stepCardActive {
+  background: #FFFFFF;
+  border-color: #0A74C9;
+  box-shadow: 0 4px 16px rgba(10, 116, 201, 0.15);
+}
+
+.stepIcon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #E8F4FC;
+  color: #0563C1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.stepCardActive .stepIcon {
+  background: #0563C1;
+  color: #FFFFFF;
+}
+
+.stepContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A2B3C;
+  margin: 0 0 2px 0;
+  line-height: 1.3;
+}
+
+.stepDesc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #2D3E50;
+  margin: 0;
+}
+
+/* Video Area */
+.videoArea {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 16px;
+  background: radial-gradient(circle at center, rgba(0, 180, 216, 0.1) 0%, rgba(244, 249, 252, 0.65) 68%, transparent 100%);
+  height: 100%;
+}
+
+.videoWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.stepVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.fullscreenButton {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(5, 99, 193, 0.85);
+  border: none;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms ease, background 200ms ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.videoWrapper:hover .fullscreenButton {
+  opacity: 1;
+}
+
+.fullscreenButton:hover {
+  background: rgba(3, 74, 148, 0.95);
+}
+
+.stepChip {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #0563C1;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(5, 99, 193, 0.15);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 5;
+}
+
+/* Page corner footer */
+.pageFooter {
+  position: absolute;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7A8B9C;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.pageFooterLeft {
+  left: 24px;
+}
+
+.pageFooterRight {
+  right: 24px;
+}
+
+.footerLabel {
+  color: #5A6B7D;
+  font-weight: 600;
+}
+
+.pageNum {
+  color: #0563C1;
+  font-weight: 700;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .stepCard {
+    transition: none;
+  }
+
+  .fullscreenButton {
+    transition: none;
+    opacity: 1;
+  }
+}
