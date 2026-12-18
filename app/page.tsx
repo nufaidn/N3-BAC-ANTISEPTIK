@@ -11,6 +11,7 @@ import SiteEffects from "@/components/SiteEffects";
 import ScrollToTop from "@/components/ScrollToTop";
 import ParallaxEffect from "@/components/ParallaxEffect";
 import ScrollProgress from "@/components/ScrollProgress";
+import HiddenVideoUpload from "@/components/HiddenVideoUpload";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
       <Footer />
       <ScrollToTop />
       <SiteEffects />
+      <HiddenVideoUpload />
     </>
   );
 }

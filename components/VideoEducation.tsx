@@ -9,6 +9,10 @@ import Reveal from "@/components/Reveal";
 
 const caveat = Caveat({ subsets: ["latin"], weight: "700" });
 
+interface VideosResponse {
+  videos: Video[];
+}
+
 /**
  * VideoEducation Component
  *
@@ -21,6 +25,8 @@ export default function VideoEducation() {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const [navRequest, setNavRequest] = useState<{ index: number; seq: number } | null>(null);
   const [carouselReady, setCarouselReady] = useState(false);
+  const [fetchedVideos, setFetchedVideos] = useState<Video[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
@@ -46,6 +52,31 @@ export default function VideoEducation() {
     }, 1500);
     return () => window.clearTimeout(timer);
   }, [carouselReady]);
+
+  // Fetch videos from Cloudinary API
+  useEffect(() => {
+    const fetchVideos = async () => {
+      try {
+        const response = await fetch('/api/videos');
+        const data: VideosResponse = await response.json();
+        if (data.videos && data.videos.length > 0) {
+          // Merge: Cloudinary videos (newest first) + static videos
+          setFetchedVideos([...data.videos, ...VIDEOS]);
+        } else {
+          // Fallback to static videos if no uploaded videos
+          setFetchedVideos(VIDEOS);
+        }
+      } catch (error) {
+        console.error('Failed to fetch videos:', error);
+        // Fallback to static videos on error
+        setFetchedVideos(VIDEOS);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchVideos();
+  }, []);
 
   useEffect(() => {
     if (!isModalOpen || !modalRef.current) return;
@@ -86,20 +117,24 @@ export default function VideoEducation() {
     };
   }, [isModalOpen, closeModal]);
 
-  if (VIDEOS.length === 0) return null;
+  if (isLoading) return null;
+  
+  const displayVideos = fetchedVideos.length > 0 ? fetchedVideos : VIDEOS;
+  
+  if (displayVideos.length === 0) return null;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    name: VIDEOS[0]?.title,
-    description: VIDEOS[0]?.description,
-    thumbnailUrl: VIDEOS[0]?.thumbnail,
+    name: displayVideos[0]?.title,
+    description: displayVideos[0]?.description,
+    thumbnailUrl: displayVideos[0]?.thumbnail,
     uploadDate: "2024-01-01T00:00:00Z",
-    duration: VIDEOS[0]?.duration,
-    ...(VIDEOS[0]?.provider === "youtube" && VIDEOS[0]?.videoId
-      ? { embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEOS[0].videoId}` }
-      : VIDEOS[0]?.src
-        ? { contentUrl: VIDEOS[0].src }
+    duration: displayVideos[0]?.duration,
+    ...(displayVideos[0]?.provider === "youtube" && displayVideos[0]?.videoId
+      ? { embedUrl: `https://www.youtube-nocookie.com/embed/${displayVideos[0].videoId}` }
+      : displayVideos[0]?.src
+        ? { contentUrl: displayVideos[0].src }
         : {}),
   };
 
@@ -182,7 +217,7 @@ export default function VideoEducation() {
 
         <div className={`video-education-carousel-wrapper ${carouselReady ? "video-education-carousel-wrapper--ready" : ""}`}>
           <VideoArcCarousel 
-            videos={VIDEOS} 
+            videos={displayVideos} 
             onPlayVideo={openModal}
             onActiveIndexChange={setCurrentVideoIndex}
             onReady={setCarouselReady}
@@ -192,7 +227,7 @@ export default function VideoEducation() {
 
         {/* Pagination dots */}
         <div className="video-education-pagination">
-          {VIDEOS.map((_, index) => (
+          {displayVideos.map((_, index) => (
             <button
               key={`dot-${index}`}
               className={`video-education-dot ${

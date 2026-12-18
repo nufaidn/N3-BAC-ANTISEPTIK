@@ -10,6 +10,7 @@ export interface Video {
   videoId?: string; // For YouTube videos
   src?: string; // For local file (MP4/WebM)
   thumbnail: string;
+  createdAt?: string; // For uploaded videos
 }
 
 /**
