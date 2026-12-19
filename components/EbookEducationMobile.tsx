@@ -173,13 +173,27 @@ export default function EbookEducation() {
         el.style.setProperty("--sheet-shadow", shadowAlpha.toFixed(3));
       };
 
-      applySheetFlip(coverRef.current, 0.04, 0.22);
-      applySheetFlip(page1Ref.current, 0.30, 0.24);
-      applySheetFlip(page2Ref.current, 0.58, 0.24);
-      applySheetFlip(page3Ref.current, 0.82, 0.18);
+      applySheetFlip(coverRef.current, 0.04, 0.30);
+      applySheetFlip(page1Ref.current, 0.34, 0.26);
+      applySheetFlip(page2Ref.current, 0.60, 0.26);
+      applySheetFlip(page3Ref.current, 0.86, 0.14);
 
-      const stage = next < 0.2 ? 0 : next < 0.47 ? 1 : next < 0.73 ? 2 : next < 0.93 ? 3 : 4;
-      setActiveStage((prev) => (prev !== stage ? stage : prev));
+      // Single source of truth: use next (smooth progress) for stage calculation
+      // This ensures pill (aria-selected), aria-hidden, and visual transform/opacity are all synced
+      const targetProgressValues = BOOK_TABS.map(t => t.targetProgress);
+      const midpoints = [
+        (targetProgressValues[0] + targetProgressValues[1]) / 2,  // 0.195
+        (targetProgressValues[1] + targetProgressValues[2]) / 2,  // 0.47
+        (targetProgressValues[2] + targetProgressValues[3]) / 2,  // 0.73
+        (targetProgressValues[3] + targetProgressValues[4]) / 2,  // 0.93
+      ];
+      
+      const stage = next < midpoints[0] ? 0 
+                  : next < midpoints[1] ? 1 
+                  : next < midpoints[2] ? 2 
+                  : next < midpoints[3] ? 3 
+                  : 4;
+      setActiveStage(stage);
 
       if (Math.abs(target - next) >= 0.0004) {
         rafId = window.requestAnimationFrame(tick);
@@ -263,6 +277,7 @@ export default function EbookEducation() {
             <div
               ref={coverRef}
               className={`ebook-cover${activeStage > 0 ? " ebook-cover--opened" : ""}`}
+              aria-hidden={prefersReducedMotion ? false : activeStage !== 0}
               style={
                 prefersReducedMotion
                   ? undefined
@@ -294,7 +309,7 @@ export default function EbookEducation() {
               <article
                 ref={page1Ref}
                 className="ebook-page ebook-page--sheet-1"
-                aria-hidden={!prefersReducedMotion && activeStage !== 1}
+                aria-hidden={prefersReducedMotion ? false : activeStage !== 1}
               >
                 <div className="ebook-page-header">
                   <span className="ebook-page-tag">HALAMAN 1 · SOLUSI N3 BAC</span>
@@ -319,7 +334,7 @@ export default function EbookEducation() {
               <article
                 ref={page2Ref}
                 className="ebook-page ebook-page--sheet-2"
-                aria-hidden={!prefersReducedMotion && activeStage !== 2}
+                aria-hidden={prefersReducedMotion ? false : activeStage !== 2}
               >
                 <div className="ebook-page-header">
                   <span className="ebook-page-tag">HALAMAN 2 · KEUNGGULAN</span>
@@ -345,8 +360,9 @@ export default function EbookEducation() {
 
               {/* Page 3: Tantangan Dalam Perawatan Luka */}
               <article
+                ref={page3Ref}
                 className="ebook-page ebook-page--sheet-3"
-                aria-hidden={!prefersReducedMotion && activeStage !== 3}
+                aria-hidden={prefersReducedMotion ? false : activeStage !== 3}
               >
                 <div className="ebook-page-header">
                   <span className="ebook-page-tag">HALAMAN 3 · MASALAH UMUM</span>
@@ -372,9 +388,8 @@ export default function EbookEducation() {
 
               {/* Page 4: Cara Pakai */}
               <article
-                ref={page3Ref}
                 className="ebook-page ebook-page--sheet-4"
-                aria-hidden={!prefersReducedMotion && activeStage !== 4}
+                aria-hidden={prefersReducedMotion ? false : activeStage !== 4}
               >
                 <div className="ebook-page-header">
                   <span className="ebook-page-tag">HALAMAN 4 · CARA PAKAI</span>
