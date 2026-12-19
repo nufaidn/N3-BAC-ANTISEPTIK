@@ -3788,7 +3788,6 @@ button {
     position: relative;
     overflow: hidden;
     cursor: grab;
-    touch-action: pan-y;
     /* Fade edges */
 }
 

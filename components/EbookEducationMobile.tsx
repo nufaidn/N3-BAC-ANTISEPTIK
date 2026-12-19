@@ -178,7 +178,7 @@ export default function EbookEducation() {
       applySheetFlip(page2Ref.current, 0.58, 0.24);
       applySheetFlip(page3Ref.current, 0.82, 0.18);
 
-      const stage = next < 0.16 ? 0 : next < 0.42 ? 1 : next < 0.70 ? 2 : next < 0.88 ? 3 : 4;
+      const stage = next < 0.2 ? 0 : next < 0.47 ? 1 : next < 0.73 ? 2 : next < 0.93 ? 3 : 4;
       setActiveStage((prev) => (prev !== stage ? stage : prev));
 
       if (Math.abs(target - next) >= 0.0004) {
