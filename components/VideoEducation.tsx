@@ -243,6 +243,18 @@ export default function VideoEducation() {
             />
           ))}
         </div>
+
+        {/* TikTok link button */}
+        <div className="video-education-tiktok-link">
+          <a
+            href="https://www.tiktok.com/@n3.bac.official?is_from_webapp=1&sender_device=pc"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="video-education-tiktok-button"
+          >
+            Lihat video lainnya
+          </a>
+        </div>
       </section>
 
       {isModalOpen && activeVideo && (

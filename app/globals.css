@@ -5571,6 +5571,37 @@ button {
     }
 }
 
+.video-education-tiktok-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    margin-bottom: 40px;
+}
+
+.video-education-tiktok-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #FE2C55 0%, #25F4EE 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(254, 44, 85, 0.3);
+}
+
+.video-education-tiktok-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(254, 44, 85, 0.4);
+}
+
+.video-education-tiktok-button:active {
+    transform: translateY(0);
+}
+
 .video-education-dot {
     width: 10px;
     height: 10px;
